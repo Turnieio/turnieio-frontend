@@ -1,0 +1,83 @@
+<div id="body">
+    <div id="room-list">
+        <h3>Tournaments</h3>
+        @for (tournament of tournaments; track tournament) {
+            <button (click)="selectRoom(tournament)">
+                {{ tournament.name }}
+            </button>
+        }
+    </div>
+
+    <div id="main-content">
+        <h1 id="room-title">Live Scoreboard</h1>
+
+        <div id="scoreboard-container">
+            @if (playersState.length && bouldersState.length) {
+                <table>
+                    <thead>
+                    <tr>
+                        <th></th>
+                        @for (boulder of bouldersState; let i = $index; track i) {
+                            <th>Boulder {{ boulder }}</th>
+                        }
+                    </tr>
+                    </thead>
+                    <tbody>
+                        @for (player of playersState; let pi = $index; track pi) {
+                            <tr>
+                                <td>{{ player }}</td>
+                                @for (boulder of bouldersState; let bi = $index; track bi) {
+                                    <td>
+                                        <table>
+                                            <tr>
+                                                <th></th>
+                                                <th>Attempts</th>
+                                                <th>Done</th>
+                                            </tr>
+                                            <tr>
+                                                <td>top</td>
+                                                <td>
+                                                    <input type="number"
+                                                        min="0"
+                                                        value="0"
+                                                        [name]="'top_attempts_' + player + boulder"
+                                                        [(ngModel)]="resultsState[player][boulder].topAttempts">
+                                                </td>
+                                                <td>
+                                                    <input type="checkbox"
+                                                        [name]="'top_done_' + player + boulder"
+                                                        [(ngModel)]="resultsState[player][boulder].topDone">
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>zone</td>
+                                                <td>
+                                                    <input type="number"
+                                                        min="0"
+                                                        value="0"
+                                                        [name]="'zone_attempts_' + player + boulder"
+                                                        [(ngModel)]="resultsState[player][boulder].zoneAttempts">
+                                                </td>
+                                                <td>
+                                                    <input type="checkbox"
+                                                        [name]="'zone_done_' + player + boulder"
+                                                        [(ngModel)]="resultsState[player][boulder].zoneDone">
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <button (click)="sendResults(player, boulder)">Send</button>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+
+        </div>
+
+        <div id="leaderboard-container"></div>
+    </div>
+</div>
