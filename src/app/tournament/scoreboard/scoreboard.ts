@@ -31,7 +31,6 @@ export class Scoreboard implements OnInit {
             this.updateScoreboard(result)
         })
         this.resultsSub = this.tournamentService.results$.subscribe(results => {
-            console.log(results)
             this.fillScoreboard(results)
         })
         this.tournamentService.fetchTournaments()
@@ -48,21 +47,20 @@ export class Scoreboard implements OnInit {
 
     initScoreboardState(players: string[], boulders: number[]): void {
         for (const player of players) {
-            this.resultsState[player] = {}
+            this.resultsState[player] = {boulders: {}, resultPoints: 0}
             for (const boulder of boulders) {
-                this.resultsState[player][boulder]
-                    = {topAttempts: 0, topDone: false, zoneAttempts: 0, zoneDone: false}
+                this.resultsState[player].boulders[boulder]
+                    = {topAttempts: 0, topDone: false, zoneAttempts: 0, zoneDone: false, boulderPoints: 0}
             }
         }
     }
 
     sendResults(player: string, boulder: number): void {
-        console.log(this.resultsState)
         const resultDto: Result = {
-            zone: this.resultsState[player][boulder].zoneDone,
-            top: this.resultsState[player][boulder].topDone,
-            zoneAttempts: this.resultsState[player][boulder].zoneAttempts,
-            topAttempts: this.resultsState[player][boulder].topAttempts,
+            zone: this.resultsState[player].boulders[boulder].zoneDone,
+            top: this.resultsState[player].boulders[boulder].topDone,
+            zoneAttempts: this.resultsState[player].boulders[boulder].zoneAttempts,
+            topAttempts: this.resultsState[player].boulders[boulder].topAttempts,
             tournamentId: this.tournamentId,
             playerName: player,
             boulderNumber: boulder,
@@ -72,15 +70,26 @@ export class Scoreboard implements OnInit {
     }
 
     updateScoreboard(result: Result) {
-        this.resultsState[result.playerName][result.boulderNumber] = {
+        this.resultsState[result.playerName].boulders[result.boulderNumber] = {
             topAttempts: result.topAttempts,
             topDone: result.top,
             zoneAttempts: result.zoneAttempts,
-            zoneDone: result.zone
+            zoneDone: result.zone,
+            boulderPoints: result.points
         }
+        this.calculateResultPoints()
     }
 
     fillScoreboard(results: Result[]) {
         results.forEach(result => this.updateScoreboard(result))
+    }
+
+    calculateResultPoints() {
+        Object.entries(this.resultsState).forEach(([player, playerScore]) => {
+            this.resultsState[player].resultPoints = 0
+            Object.entries(playerScore.boulders).forEach(([boulder, scoreCell]) => {
+                this.resultsState[player].resultPoints += scoreCell.boulderPoints
+            })
+        })
     }
 }

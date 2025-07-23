@@ -41,12 +41,12 @@
                                                         min="0"
                                                         value="0"
                                                         [name]="'top_attempts_' + player + boulder"
-                                                        [(ngModel)]="resultsState[player][boulder].topAttempts">
+                                                        [(ngModel)]="resultsState[player].boulders[boulder].topAttempts">
                                                 </td>
                                                 <td>
                                                     <input type="checkbox"
                                                         [name]="'top_done_' + player + boulder"
-                                                        [(ngModel)]="resultsState[player][boulder].topDone">
+                                                        [(ngModel)]="resultsState[player].boulders[boulder].topDone">
                                                 </td>
                                             </tr>
                                             <tr>
@@ -56,12 +56,12 @@
                                                         min="0"
                                                         value="0"
                                                         [name]="'zone_attempts_' + player + boulder"
-                                                        [(ngModel)]="resultsState[player][boulder].zoneAttempts">
+                                                        [(ngModel)]="resultsState[player].boulders[boulder].zoneAttempts">
                                                 </td>
                                                 <td>
                                                     <input type="checkbox"
                                                         [name]="'zone_done_' + player + boulder"
-                                                        [(ngModel)]="resultsState[player][boulder].zoneDone">
+                                                        [(ngModel)]="resultsState[player].boulders[boulder].zoneDone">
                                                 </td>
                                             </tr>
                                             <tr>
@@ -78,6 +78,33 @@
 
         </div>
 
-        <div id="leaderboard-container"></div>
+        <div id="leaderboard-container">
+            @if (playersState.length && bouldersState.length) {
+                <table>
+                    <thead>
+                        <tr>
+                            <th></th>
+                            @for (boulder of bouldersState; let i = $index; track i) {
+                                <th>Boulder {{ boulder }}</th>
+                            }
+                            <th>Results</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (player of playersState; let pi = $index; track pi) {
+                            <tr>
+                                <td>{{ player }}</td>
+                                @for (boulder of bouldersState; let bi = $index; track bi) {
+                                    <td [attr.name]="'points_' + player + boulder">
+                                        {{ resultsState[player].boulders[boulder].boulderPoints }}
+                                    </td>
+                                }
+                                <td [attr.name]="'result_points_'">{{ resultsState[player].resultPoints }}</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
     </div>
 </div>

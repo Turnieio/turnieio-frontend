@@ -3,4 +3,5 @@ export interface ScoreCell {
     topDone: boolean;
     zoneAttempts: number;
     zoneDone: boolean;
+    boulderPoints: number;
 }
