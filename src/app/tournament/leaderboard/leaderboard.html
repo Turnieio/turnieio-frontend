@@ -1,0 +1,28 @@
+<div id="leaderboard-container">
+    @if (playersState.length && bouldersState.length) {
+        <table>
+            <thead>
+            <tr>
+                <th></th>
+                @for (boulder of bouldersState; let i = $index; track i) {
+                    <th>Boulder {{ boulder }}</th>
+                }
+                <th>Results</th>
+            </tr>
+            </thead>
+            <tbody>
+                @for (player of playersState; let pi = $index; track pi) {
+                    <tr>
+                        <td>{{ player }}</td>
+                        @for (boulder of bouldersState; let bi = $index; track bi) {
+                            <td [attr.name]="'points_' + player + boulder">
+                                {{ resultsState[player].boulders[boulder].boulderPoints }}
+                            </td>
+                        }
+                        <td [attr.name]="'result_points_'">{{ resultsState[player].resultPoints }}</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

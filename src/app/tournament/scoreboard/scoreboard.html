@@ -11,100 +11,18 @@
     <div id="main-content">
         <h1 id="room-title">Live Scoreboard</h1>
 
-        <div id="scoreboard-container">
-            @if (playersState.length && bouldersState.length) {
-                <table>
-                    <thead>
-                    <tr>
-                        <th></th>
-                        @for (boulder of bouldersState; let i = $index; track i) {
-                            <th>Boulder {{ boulder }}</th>
-                        }
-                    </tr>
-                    </thead>
-                    <tbody>
-                        @for (player of playersState; let pi = $index; track pi) {
-                            <tr>
-                                <td>{{ player }}</td>
-                                @for (boulder of bouldersState; let bi = $index; track bi) {
-                                    <td>
-                                        <table>
-                                            <tr>
-                                                <th></th>
-                                                <th>Attempts</th>
-                                                <th>Done</th>
-                                            </tr>
-                                            <tr>
-                                                <td>top</td>
-                                                <td>
-                                                    <input type="number"
-                                                        min="0"
-                                                        value="0"
-                                                        [name]="'top_attempts_' + player + boulder"
-                                                        [(ngModel)]="resultsState[player].boulders[boulder].topAttempts">
-                                                </td>
-                                                <td>
-                                                    <input type="checkbox"
-                                                        [name]="'top_done_' + player + boulder"
-                                                        [(ngModel)]="resultsState[player].boulders[boulder].topDone">
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>zone</td>
-                                                <td>
-                                                    <input type="number"
-                                                        min="0"
-                                                        value="0"
-                                                        [name]="'zone_attempts_' + player + boulder"
-                                                        [(ngModel)]="resultsState[player].boulders[boulder].zoneAttempts">
-                                                </td>
-                                                <td>
-                                                    <input type="checkbox"
-                                                        [name]="'zone_done_' + player + boulder"
-                                                        [(ngModel)]="resultsState[player].boulders[boulder].zoneDone">
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <button (click)="sendResults(player, boulder)">Send</button>
-                                            </tr>
-                                        </table>
-                                    </td>
-                                }
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            }
+        <app-scoreboard-table
+            [playersState]="playersState"
+            [bouldersState]="bouldersState"
+            [resultsState]="resultsState"
+            (sendResult)="sendResults($event.player, $event.boulder)">
+        </app-scoreboard-table>
 
-        </div>
+        <app-leaderboard
+            [playersState]="playersState"
+            [bouldersState]="bouldersState"
+            [resultsState]="resultsState">
+        </app-leaderboard>
 
-        <div id="leaderboard-container">
-            @if (playersState.length && bouldersState.length) {
-                <table>
-                    <thead>
-                        <tr>
-                            <th></th>
-                            @for (boulder of bouldersState; let i = $index; track i) {
-                                <th>Boulder {{ boulder }}</th>
-                            }
-                            <th>Results</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @for (player of playersState; let pi = $index; track pi) {
-                            <tr>
-                                <td>{{ player }}</td>
-                                @for (boulder of bouldersState; let bi = $index; track bi) {
-                                    <td [attr.name]="'points_' + player + boulder">
-                                        {{ resultsState[player].boulders[boulder].boulderPoints }}
-                                    </td>
-                                }
-                                <td [attr.name]="'result_points_'">{{ resultsState[player].resultPoints }}</td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            }
-        </div>
     </div>
 </div>
