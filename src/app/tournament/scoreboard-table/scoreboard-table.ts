@@ -13,13 +13,13 @@ import {ScoreboardState} from '../../models/ScoreboardState.model';
     styleUrl: './scoreboard-table.css'
 })
 export class ScoreboardTable {
-    @Input() playersState: string[] = [];
-    @Input() bouldersState: number[] = [];
-    @Input() resultsState: ScoreboardState = {};
+    @Input() playersState: string[] = []
+    @Input() bouldersState: number[] = []
+    @Input() resultsState: ScoreboardState = {}
 
-    @Output() sendResult = new EventEmitter<{ player: string, boulder: number }>();
+    @Output() sendResult = new EventEmitter<{ player: string, boulder: number }>()
 
     onSend(player: string, boulder: number) {
-        this.sendResult.emit({ player, boulder });
+        this.sendResult.emit({ player, boulder })
     }
 }

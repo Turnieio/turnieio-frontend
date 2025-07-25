@@ -1,5 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
-import {Tournament} from '../../models/tournament.model';
+import {Component, Input, OnChanges, OnDestroy, SimpleChanges} from '@angular/core';
 import {TournamentService} from '../../services/tournament-service';
 import {ScoreboardState} from '../../models/ScoreboardState.model';
 import {FormsModule} from '@angular/forms';
@@ -19,39 +18,25 @@ import {Leaderboard} from '../leaderboard/leaderboard';
     standalone: true,
     styleUrl: './scoreboard.css'
 })
-export class Scoreboard implements OnInit, OnDestroy {
-    tournaments: Tournament[] = []
-    tournamentId: string = ""
-    playersState: string[] = []
-    bouldersState: number[] = []
+export class Scoreboard implements OnDestroy, OnChanges {
+    @Input() tournamentId: string = ""
+    @Input() playersState: string[] = []
+    @Input() bouldersState: number[] = []
     resultsState: ScoreboardState = {}
     private resultSub?: Subscription
     private resultsSub?: Subscription
 
     constructor(private tournamentService: TournamentService) {}
 
-    ngOnInit(): void {
-        this.resultSub = this.tournamentService.result$.subscribe(result => {
-            this.updateScoreboard(result)
-        })
-        this.resultsSub = this.tournamentService.results$.subscribe(results => {
-            this.fillScoreboard(results)
-        })
-        this.tournamentService.fetchTournaments()
-            .subscribe(tournaments => this.tournaments = tournaments)
+    ngOnChanges(changes: SimpleChanges) {
+        if (this.tournamentId && (changes['tournamentId'])) {
+            this.initializeScoreboard()
+        }
     }
 
     ngOnDestroy(): void {
         this.resultSub?.unsubscribe()
         this.resultsSub?.unsubscribe()
-    }
-
-    selectRoom(tournament: Tournament): void {
-        this.tournamentId = tournament.name
-        this.playersState = tournament.players
-        this.bouldersState = tournament.boulders
-        this.initScoreboardState(this.playersState, this.bouldersState)
-        this.tournamentService.connect(this.tournamentId)
     }
 
     sendResults(player: string, boulder: number): void {
@@ -66,6 +51,19 @@ export class Scoreboard implements OnInit, OnDestroy {
             points: 0
         }
         this.tournamentService.sendBoulderResult(resultDto)
+    }
+
+    private initializeScoreboard(): void {
+        this.initScoreboardState(this.playersState, this.bouldersState)
+        this.tournamentService.connect(this.tournamentId)
+
+        this.resultSub = this.tournamentService.result$.subscribe(result => {
+            this.updateScoreboard(result)
+        })
+
+        this.resultsSub = this.tournamentService.results$.subscribe(results => {
+            this.fillScoreboard(results)
+        })
     }
 
     private initScoreboardState(players: string[], boulders: number[]): void {

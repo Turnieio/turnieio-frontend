@@ -1,1 +1,20 @@
-<p>tournament works!</p>
+<div id="body">
+    <div id="room-list">
+        <h3>Tournaments</h3>
+        @for (tournament of tournaments; track tournament) {
+            <button (click)="selectRoom(tournament)">
+                {{ tournament.name }}
+            </button>
+        }
+    </div>
+
+    <div id="main-content">
+        <h1 id="room-title">Live Scoreboard</h1>
+
+        <app-scoreboard
+            [tournamentId]="tournamentId"
+            [playersState]="playersState"
+            [bouldersState]="bouldersState">
+        </app-scoreboard>
+    </div>
+</div>

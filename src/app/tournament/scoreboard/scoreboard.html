@@ -1,28 +1,16 @@
 <div id="body">
-    <div id="room-list">
-        <h3>Tournaments</h3>
-        @for (tournament of tournaments; track tournament) {
-            <button (click)="selectRoom(tournament)">
-                {{ tournament.name }}
-            </button>
-        }
-    </div>
 
-    <div id="main-content">
-        <h1 id="room-title">Live Scoreboard</h1>
+    <app-scoreboard-table
+        [playersState]="playersState"
+        [bouldersState]="bouldersState"
+        [resultsState]="resultsState"
+        (sendResult)="sendResults($event.player, $event.boulder)">
+    </app-scoreboard-table>
 
-        <app-scoreboard-table
-            [playersState]="playersState"
-            [bouldersState]="bouldersState"
-            [resultsState]="resultsState"
-            (sendResult)="sendResults($event.player, $event.boulder)">
-        </app-scoreboard-table>
+    <app-leaderboard
+        [playersState]="playersState"
+        [bouldersState]="bouldersState"
+        [resultsState]="resultsState">
+    </app-leaderboard>
 
-        <app-leaderboard
-            [playersState]="playersState"
-            [bouldersState]="bouldersState"
-            [resultsState]="resultsState">
-        </app-leaderboard>
-
-    </div>
 </div>

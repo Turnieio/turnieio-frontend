@@ -1,5 +1,5 @@
-export interface Tournament {
-    name: string;
-    players: string[];
-    boulders: number[];
+export interface TournamentModel {
+    name: string
+    players: string[]
+    boulders: number[]
 }
