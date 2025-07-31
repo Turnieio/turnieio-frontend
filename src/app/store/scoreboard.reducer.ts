@@ -1,13 +1,14 @@
 import { createReducer, on } from '@ngrx/store';
 import {ScoreboardState} from '../models/ScoreboardState.model';
 import {initializeScoreboard, loadResults, updateScore, updateScoreRemote} from './scoreboard.actions';
+import {Result} from '../models/result.model';
 
 const initialScoreboardState: ScoreboardState = {}
 
 export const scoreboardReducer = createReducer(
     initialScoreboardState,
 
-    on(initializeScoreboard, (state, { players, boulders }) => {
+    on(initializeScoreboard, (state: ScoreboardState, { players, boulders }): ScoreboardState => {
         const newState: ScoreboardState = {}
         players.forEach(player => {
             newState[player] = {
@@ -27,72 +28,48 @@ export const scoreboardReducer = createReducer(
         return newState
     }),
 
-    on(updateScore, (state, { result }) => {
-        const player = result.playerName
-        const boulder = result.boulderNumber
-
-        const newState = { ...state }
-
-        if (!newState[player]) return state
-
-        newState[player] = {
-            ...newState[player],
-            boulders: {
-                ...newState[player].boulders,
-                [boulder]: {
-                    topAttempts: result.topAttempts,
-                    topDone: result.top,
-                    zoneAttempts: result.zoneAttempts,
-                    zoneDone: result.zone,
-                    boulderPoints: result.points,
-                }
-            },
-        }
-
-        // Recalculate resultPoints
-        const resultPoints = Object.values(newState[player].boulders)
-            .reduce((sum, cell) => sum + cell.boulderPoints, 0);
-        newState[player].resultPoints = resultPoints
-
-        return newState
+    on(updateScore, (state: ScoreboardState, { result }): ScoreboardState => {
+        return updateScoreFunction(state, result)
     }),
 
-    on(updateScoreRemote, (state, { result }) => {
-        const player = result.playerName
-        const boulder = result.boulderNumber
-
-        const newState = { ...state }
-
-        if (!newState[player]) return state
-
-        newState[player] = {
-            ...newState[player],
-            boulders: {
-                ...newState[player].boulders,
-                [boulder]: {
-                    topAttempts: result.topAttempts,
-                    topDone: result.top,
-                    zoneAttempts: result.zoneAttempts,
-                    zoneDone: result.zone,
-                    boulderPoints: result.points,
-                }
-            },
-        }
-
-        // Recalculate resultPoints
-        const resultPoints = Object.values(newState[player].boulders)
-            .reduce((sum, cell) => sum + cell.boulderPoints, 0);
-        newState[player].resultPoints = resultPoints
-
-        console.log("update REMOTE")
-        return newState
+    on(updateScoreRemote, (state: ScoreboardState, { result }): ScoreboardState => {
+        return updateScoreFunction(state, result)
     }),
 
-    on(loadResults, (state, { results }) => {
-        let newState = { ...state }
-        results.forEach(result => {
-            newState = scoreboardReducer(newState, updateScore({ result }))
-        })
-        return newState
-    })
+    on(loadResults, (state: ScoreboardState, { results }): ScoreboardState =>
+        results.reduce(
+            (accState, result) => scoreboardReducer(accState, updateScore({ result })),
+            {...state}
+        )
+    )
 )
+
+function updateScoreFunction(state: ScoreboardState, result: Result): ScoreboardState  {
+    const player = result.playerName
+    const boulder = result.boulderNumber
+
+    const newState = { ...state }
+
+    if (!newState[player]) return state
+
+    newState[player] = {
+        ...newState[player],
+        boulders: {
+            ...newState[player].boulders,
+            [boulder]: {
+                topAttempts: result.topAttempts,
+                topDone: result.top,
+                zoneAttempts: result.zoneAttempts,
+                zoneDone: result.zone,
+                boulderPoints: result.points,
+            }
+        },
+    }
+
+    // Recalculate resultPoints
+    const resultPoints = Object.values(newState[player].boulders)
+        .reduce((sum, cell) => sum + cell.boulderPoints, 0);
+    newState[player].resultPoints = resultPoints
+
+    return newState
+}

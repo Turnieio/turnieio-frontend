@@ -65,7 +65,7 @@ export class TournamentService {
         }
     }
 
-    sendBoulderResult(result: any): Observable<any> {
+    sendBoulderResult(result: Result): Observable<any> {
         if (this.stompClient && this.tournamentId) {
             try {
                 this.stompClient.send(
