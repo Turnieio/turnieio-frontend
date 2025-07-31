@@ -3,7 +3,7 @@ import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {loadTournaments, loadTournamentsSuccess} from './tournament.actions';
 import {catchError, map, mergeMap, tap} from 'rxjs/operators';
 import {TournamentService} from '../services/tournament-service';
-import {updateScore, updateScoreFailure, updateScoreRemote, updateScoreSuccess} from './scoreboard.actions';
+import {updateScoreFailure, updateScoreRemote, updateScoreSuccess} from './scoreboard.actions';
 import {of} from 'rxjs';
 
 @Injectable()
@@ -33,14 +33,4 @@ export class TournamentEffects {
             )
         )
     )
-
-    //TODO: separate action for sending updateScore to DB
-    // sendScore$ = createEffect(() =>
-    //         this.actions$.pipe(
-    //             ofType(updateScore),
-    //             tap(action =>
-    //                 this.tournamentService.sendBoulderResult(action.result))
-    //         ),
-    //     { dispatch: false }
-    // );
 }

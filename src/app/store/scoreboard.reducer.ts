@@ -54,7 +54,6 @@ export const scoreboardReducer = createReducer(
             .reduce((sum, cell) => sum + cell.boulderPoints, 0);
         newState[player].resultPoints = resultPoints
 
-        console.log("new state: " + result.top) //TODO: result points 0?
         return newState
     }),
 
