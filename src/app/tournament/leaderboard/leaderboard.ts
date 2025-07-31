@@ -1,15 +1,18 @@
 import {Component, Input} from '@angular/core';
 import {ScoreboardState} from '../../models/ScoreboardState.model';
+import {NgIf} from '@angular/common';
 
 @Component({
     selector: 'app-leaderboard',
-    imports: [],
+    imports: [
+        NgIf
+    ],
     templateUrl: './leaderboard.html',
     standalone: true,
     styleUrl: './leaderboard.css'
 })
 export class Leaderboard {
-    @Input() playersState: string[] = [];
-    @Input() bouldersState: number[] = [];
-    @Input() resultsState: ScoreboardState = {};
+    @Input() playersState: string[] | null = null
+    @Input() bouldersState: number[] | null = null
+    @Input() resultsState: ScoreboardState | null = null
 }

@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Client, Message, over } from 'stompjs';
 import SockJS from 'sockjs-client/dist/sockjs'
-import { Subject} from 'rxjs';
+import {Observable, of, Subject, throwError} from 'rxjs';
 import { Result } from '../models/result.model';
 import {TournamentModel} from '../models/tournament.model';
 
@@ -65,13 +65,19 @@ export class TournamentService {
         }
     }
 
-    sendBoulderResult(result: any) {
+    sendBoulderResult(result: any): Observable<any> {
         if (this.stompClient && this.tournamentId) {
-            this.stompClient.send(
-                `/app/result/update/${this.tournamentId}`,
-                {},
-                JSON.stringify(result)
-            )
+            try {
+                this.stompClient.send(
+                    `/app/result/update/${this.tournamentId}`,
+                    {},
+                    JSON.stringify(result)
+                )
+                return of({ success: true })
+            } catch (err) {
+                return throwError(() => err)
+            }
         }
+        return throwError(new Error('STOP error'))
     }
 }

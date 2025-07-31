@@ -1,5 +1,5 @@
 <div id="leaderboard-container">
-    @if (playersState.length && bouldersState.length) {
+    @if (playersState?.length && bouldersState?.length) {
         <table>
             <thead>
             <tr>
@@ -12,14 +12,14 @@
             </thead>
             <tbody>
                 @for (player of playersState; let pi = $index; track pi) {
-                    <tr>
+                    <tr *ngIf="resultsState?.[player] as playerState">
                         <td>{{ player }}</td>
                         @for (boulder of bouldersState; let bi = $index; track bi) {
                             <td [attr.name]="'points_' + player + boulder">
-                                {{ resultsState[player].boulders[boulder].boulderPoints }}
+                                {{ playerState.boulders[boulder].boulderPoints }}
                             </td>
                         }
-                        <td [attr.name]="'result_points_'">{{ resultsState[player].resultPoints }}</td>
+                        <td [attr.name]="'result_points_'">{{ playerState.resultPoints }}</td>
                     </tr>
                 }
             </tbody>
