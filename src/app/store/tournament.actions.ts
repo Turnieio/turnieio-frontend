@@ -3,6 +3,7 @@ import {TournamentModel} from '../models/tournament.model';
 
 export const loadTournaments
     = createAction('[Tournament] Load Tournaments')
+
 export const loadTournamentsSuccess = createAction(
     '[Tournament] Load Tournaments Success',
     props<{ tournaments: TournamentModel[] }>()

@@ -44,10 +44,6 @@ export class Scoreboard implements OnInit, OnDestroy {
         this.tournamentId = ""
     }
 
-    ngOnDestroy(): void {
-        this.subscriptions?.unsubscribe()
-    }
-
     handleResult(event: {player: string, boulder: number, result: ScoreCell}) {
         const resultDto: Result = {
             zone: event.result.zoneDone,
@@ -92,5 +88,9 @@ export class Scoreboard implements OnInit, OnDestroy {
             });
 
         this.subscriptions.add(initSub);
+    }
+
+    ngOnDestroy(): void {
+        this.subscriptions?.unsubscribe()
     }
 }

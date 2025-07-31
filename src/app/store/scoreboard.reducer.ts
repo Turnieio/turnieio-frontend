@@ -2,7 +2,7 @@ import { createReducer, on } from '@ngrx/store';
 import {ScoreboardState} from '../models/ScoreboardState.model';
 import {initializeScoreboard, loadResults, updateScore, updateScoreRemote} from './scoreboard.actions';
 
-export const initialScoreboardState: ScoreboardState = {}
+const initialScoreboardState: ScoreboardState = {}
 
 export const scoreboardReducer = createReducer(
     initialScoreboardState,
