@@ -1,9 +1,9 @@
-import {Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {TournamentService} from '../../services/tournament-service';
 import {ScoreboardState} from '../../models/ScoreboardState.model';
 import {FormsModule} from '@angular/forms';
 import {Result} from '../../models/result.model';
-import {combineLatest, filter, Observable, Subscription} from 'rxjs';
+import {combineLatest, debounceTime, filter, Observable, Subject, Subscription} from 'rxjs';
 import {ScoreboardTable} from '../scoreboard-table/scoreboard-table';
 import {Leaderboard} from '../leaderboard/leaderboard';
 import {Store} from '@ngrx/store';
@@ -32,6 +32,7 @@ export class Scoreboard implements OnInit, OnDestroy {
     resultsState$: Observable<ScoreboardState>
     private subscriptions = new Subscription()
     private tournamentId: string
+    private scoreChanges$ = new Subject<{ player: string; boulder: number; result: ScoreCell }>()
 
     constructor(
         private tournamentService: TournamentService,
@@ -45,21 +46,27 @@ export class Scoreboard implements OnInit, OnDestroy {
     }
 
     handleResult(event: {player: string, boulder: number, result: ScoreCell}) {
-        const resultDto: Result = {
-            zone: event.result.zoneDone,
-            top: event.result.topDone,
-            zoneAttempts: event.result.zoneAttempts,
-            topAttempts: event.result.topAttempts,
-            tournamentId: this.tournamentId,
-            playerName: event.player,
-            boulderNumber: event.boulder,
-            points: 0
-        }
-        this.store.dispatch(updateScore({result: resultDto}))
-        this.store.dispatch(updateScoreRemote({result: resultDto}))
+        this.scoreChanges$.next(event)
     }
 
     ngOnInit(): void {
+        const scoreDebounceSub = this.scoreChanges$
+            .pipe(debounceTime(1000))
+            .subscribe(event => {
+                const resultDto: Result = {
+                    zone: event.result.zoneDone,
+                    top: event.result.topDone,
+                    zoneAttempts: event.result.zoneAttempts,
+                    topAttempts: event.result.topAttempts,
+                    tournamentId: this.tournamentId,
+                    playerName: event.player,
+                    boulderNumber: event.boulder,
+                    points: 0
+                }
+                this.store.dispatch(updateScoreRemote({result: resultDto}))
+            })
+        this.subscriptions.add(scoreDebounceSub)
+
         // When all values are available, dispatch initialization
         const initSub = combineLatest([
             this.tournamentId$,
@@ -67,7 +74,7 @@ export class Scoreboard implements OnInit, OnDestroy {
             this.bouldersState$
         ])
             .pipe(
-                filter(([id, players, boulders]) => !!id && players.length > 0 && boulders.length > 0)                 ,
+                filter(([id, players, boulders]) => !!id && players.length > 0 && boulders.length > 0)
             )
             .subscribe(([tournamentId, players, boulders]) => {
                 this.tournamentId = tournamentId as string

@@ -33,7 +33,7 @@ export class ScoreboardTable implements OnChanges {
         }
     }
 
-    onSend(player: string, boulder: number) {
+    onCellChange(player: string, boulder: number) {
         const updatedCell = this.editableResults[player].boulders[boulder]
         if (updatedCell) {
             this.sendResult.emit({ player, boulder, result: updatedCell })

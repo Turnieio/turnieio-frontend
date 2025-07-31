@@ -61,7 +61,7 @@ function updateScoreFunction(state: ScoreboardState, result: Result): Scoreboard
                 topDone: result.top,
                 zoneAttempts: result.zoneAttempts,
                 zoneDone: result.zone,
-                boulderPoints: result.points,
+                boulderPoints: result.points
             }
         },
     }

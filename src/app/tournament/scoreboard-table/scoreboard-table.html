@@ -28,12 +28,14 @@
                                                        min="0"
                                                        value="0"
                                                        [name]="'top_attempts_' + player + boulder"
-                                                       [(ngModel)]="cell.topAttempts">
+                                                       [(ngModel)]="cell.topAttempts"
+                                                       (ngModelChange)="onCellChange(player, boulder)">
                                             </td>
                                             <td>
                                                 <input type="checkbox"
                                                        [name]="'top_done_' + player + boulder"
-                                                       [(ngModel)]="cell.topDone">
+                                                       [(ngModel)]="cell.topDone"
+                                                       (ngModelChange)="onCellChange(player, boulder)">
                                             </td>
                                         </tr>
                                         <tr>
@@ -43,16 +45,15 @@
                                                        min="0"
                                                        value="0"
                                                        [name]="'zone_attempts_' + player + boulder"
-                                                       [(ngModel)]="cell.zoneAttempts">
+                                                       [(ngModel)]="cell.zoneAttempts"
+                                                       (ngModelChange)="onCellChange(player, boulder)">
                                             </td>
                                             <td>
                                                 <input type="checkbox"
                                                        [name]="'zone_done_' + player + boulder"
-                                                       [(ngModel)]="cell.zoneDone">
+                                                       [(ngModel)]="cell.zoneDone"
+                                                       (ngModelChange)="onCellChange(player, boulder)">
                                             </td>
-                                        </tr>
-                                        <tr>
-                                            <button (click)="onSend(player, boulder)">Send</button>
                                         </tr>
                                     </table>
                                 </td>
