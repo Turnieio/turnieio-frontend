@@ -1,11 +1,29 @@
 <div id="body">
     <div id="room-list">
         <h3>Tournaments</h3>
-        @for (tournament of tournaments$ | async; track tournament) {
-            <button (click)="selectRoom(tournament)">
-                {{ tournament.name }}
-            </button>
-        }
+        <ul>
+            @for (type of Object.keys(groupedTournaments); track type) {
+                <li>
+                    <span>{{ type }}</span>
+                    <ul>
+                    @for (stage of Object.keys(groupedTournaments[type]); track stage) {
+                        <li>
+                            <span>{{ stage }}</span>
+                            <ul>
+                            @for (tournament of groupedTournaments[type][stage]; track tournament) {
+                                <li>
+                                    <button (click)="selectRoom(tournament)">
+                                        {{ tournament.name }}
+                                    </button>
+                                </li>
+                            }
+                            </ul>
+                        </li>
+                    }
+                    </ul>
+                </li>
+            }
+        </ul>
     </div>
 
     <div id="main-content">
