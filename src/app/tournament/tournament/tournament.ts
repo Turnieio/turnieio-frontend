@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {TournamentService} from '../../services/tournament-service';
 import {Scoreboard} from '../scoreboard/scoreboard';
 import {TournamentModel} from '../../models/tournament.model';
@@ -22,9 +22,10 @@ import {map} from 'rxjs/operators';
     standalone: true,
     styleUrl: './tournament.css'
 })
-export class Tournament implements OnInit, OnDestroy {
+export class Tournament implements OnInit {
     tournaments$: Observable<TournamentModel[]>
-    groupedTournaments: GroupedTournamentModel = {}
+    groupedTournaments$: Observable<GroupedTournamentModel>
+    protected readonly Object = Object;
 
     constructor(
         private tournamentService: TournamentService,
@@ -35,30 +36,26 @@ export class Tournament implements OnInit, OnDestroy {
 
     ngOnInit() {
         this.store.dispatch(loadTournaments())
-        this.tournaments$.subscribe(tournament => {
-            this.groupTournaments(tournament)
-        })
-    }
-
-    ngOnDestroy() {
-
+        this.groupTournaments()
     }
 
     selectRoom(tournament: TournamentModel) {
         this.store.dispatch(selectTournament({ tournamentId: tournament.name }))
     }
 
-    private groupTournaments(tournaments: TournamentModel[]) {
-        this.groupedTournaments = {}
-        for (const tournament of tournaments) {
-            const {type, stage} = tournament
-
-            this.groupedTournaments[type] ??= {}
-            this.groupedTournaments[type][stage] ??= []
-
-            this.groupedTournaments[type][stage].push(tournament)
-        }
+    private groupTournaments() {
+        this.tournaments$.pipe(
+            map(tournaments => {
+                const grouped: GroupedTournamentModel = {}
+                for (const tournament of tournaments) {
+                    const { type, stage } = tournament
+                    grouped[type] ??= {}
+                    grouped[type][stage] ??= []
+                    grouped[type][stage].push(tournament)
+                }
+                return grouped
+            })
+        )
     }
 
-    protected readonly Object = Object;
 }
