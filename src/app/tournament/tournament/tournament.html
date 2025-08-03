@@ -1,16 +1,16 @@
 <div id="body">
     <div id="room-list">
         <h3>Tournaments</h3>
-        <ul>
-            @for (type of Object.keys(groupedTournaments$ | async); track type) {
+        <ul *ngIf="groupedTournaments$ | async as groupedTournaments">
+            @for (type of Object.keys(groupedTournaments); track type) {
                 <li>
                     <span>{{ type }}</span>
                     <ul>
-                    @for (stage of Object.keys(groupedTournaments$[type] | async); track stage) {
+                    @for (stage of Object.keys(groupedTournaments[type]); track stage) {
                         <li>
                             <span>{{ stage }}</span>
                             <ul>
-                            @for (tournament of groupedTournaments$[type][stage] | async; track tournament) {
+                            @for (tournament of groupedTournaments[type][stage]; track tournament) {
                                 <li>
                                     <button (click)="selectRoom(tournament)">
                                         {{ tournament.name }}

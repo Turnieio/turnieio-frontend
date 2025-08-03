@@ -7,7 +7,7 @@ import {
     selectAllTournaments
 } from '../../store/tournament.selector';
 import {loadTournaments, selectTournament} from '../../store/tournament.actions';
-import {AsyncPipe} from '@angular/common';
+import {AsyncPipe, NgIf} from '@angular/common';
 import {Observable} from 'rxjs';
 import {GroupedTournamentModel} from '../../models/groupedTournament.model';
 import {map} from 'rxjs/operators';
@@ -16,7 +16,8 @@ import {map} from 'rxjs/operators';
     selector: 'app-tournament',
     imports: [
         Scoreboard,
-        AsyncPipe
+        AsyncPipe,
+        NgIf
     ],
     templateUrl: './tournament.html',
     standalone: true,
@@ -24,7 +25,7 @@ import {map} from 'rxjs/operators';
 })
 export class Tournament implements OnInit {
     tournaments$: Observable<TournamentModel[]>
-    groupedTournaments$: Observable<GroupedTournamentModel>
+    groupedTournaments$!: Observable<GroupedTournamentModel>
     protected readonly Object = Object;
 
     constructor(
@@ -36,7 +37,7 @@ export class Tournament implements OnInit {
 
     ngOnInit() {
         this.store.dispatch(loadTournaments())
-        this.groupTournaments()
+        this.groupedTournaments$ = this.groupTournaments()
     }
 
     selectRoom(tournament: TournamentModel) {
@@ -44,7 +45,7 @@ export class Tournament implements OnInit {
     }
 
     private groupTournaments() {
-        this.tournaments$.pipe(
+        return this.tournaments$.pipe(
             map(tournaments => {
                 const grouped: GroupedTournamentModel = {}
                 for (const tournament of tournaments) {
