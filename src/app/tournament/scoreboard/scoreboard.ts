@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, Input, OnDestroy, OnInit} from '@angular/core';
 import {TournamentService} from '../../services/tournament-service';
 import {ScoreboardState} from '../../models/ScoreboardState.model';
 import {FormsModule} from '@angular/forms';

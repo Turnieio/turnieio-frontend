@@ -26,7 +26,8 @@ import {map} from 'rxjs/operators';
 export class Tournament implements OnInit {
     tournaments$: Observable<TournamentModel[]>
     groupedTournaments$!: Observable<GroupedTournamentModel>
-    protected readonly Object = Object;
+    protected readonly Object = Object
+    selectedTournamentType: string | null = null
 
     constructor(
         private tournamentService: TournamentService,
@@ -42,6 +43,7 @@ export class Tournament implements OnInit {
 
     selectRoom(tournament: TournamentModel) {
         this.store.dispatch(selectTournament({ tournamentId: tournament.name }))
+        this.selectedTournamentType = tournament.type
     }
 
     private groupTournaments() {

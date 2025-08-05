@@ -29,6 +29,18 @@
     <div id="main-content">
         <h1 id="room-title">Live Scoreboard</h1>
 
-        <app-scoreboard></app-scoreboard>
+
+        @switch (selectedTournamentType) {
+            @case ("BOULDER") {
+                <app-scoreboard></app-scoreboard>
+            }
+            @case ("LEAD") {
+                <div>LEAD TEMP</div>
+            }
+            @default {
+                <div>SELECT TOURNAMENT FROM LIST</div>
+            }
+        }
+
     </div>
 </div>
