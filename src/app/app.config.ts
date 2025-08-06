@@ -9,6 +9,7 @@ import {scoreboardReducer} from './store/scoreboard.reducer';
 import {provideEffects} from '@ngrx/effects';
 import {TournamentEffects} from './store/tournament.effects';
 import {provideStoreDevtools} from '@ngrx/store-devtools';
+import {leadScoreboardReducer} from './store/leadScoreboard.reducer';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -18,7 +19,8 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     provideStore({
         tournament: tournamentReducer,
-        scoreboard: scoreboardReducer
+        scoreboard: scoreboardReducer,
+        leadScoreboard: leadScoreboardReducer
     }),
     provideEffects([TournamentEffects]),
     provideStoreDevtools()

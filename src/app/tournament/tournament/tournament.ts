@@ -11,13 +11,15 @@ import {AsyncPipe, NgIf} from '@angular/common';
 import {Observable} from 'rxjs';
 import {GroupedTournamentModel} from '../../models/groupedTournament.model';
 import {map} from 'rxjs/operators';
+import {LeadScoreboard} from '../lead-scoreboard/lead-scoreboard';
 
 @Component({
     selector: 'app-tournament',
     imports: [
         Scoreboard,
         AsyncPipe,
-        NgIf
+        NgIf,
+        LeadScoreboard
     ],
     templateUrl: './tournament.html',
     standalone: true,
