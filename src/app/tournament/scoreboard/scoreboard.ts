@@ -10,8 +10,14 @@ import {Store} from '@ngrx/store';
 import {selectScoreboardState} from '../../store/scoreboard.selectors';
 import {initializeScoreboard, loadResults, updateScore, updateScoreRemote} from '../../store/scoreboard.actions';
 import {AsyncPipe} from '@angular/common';
-import {selectBoulders, selectPlayers, selectSelectedTournamentId} from '../../store/tournament.selector';
+import {
+    selectBoulders,
+    selectPlayers,
+    selectSelectedTournament,
+    selectSelectedTournamentId
+} from '../../store/tournament.selector';
 import {ScoreCell} from '../../models/scoreCell.model';
+import {TournamentModel} from '../../models/tournament.model';
 
 @Component({
     selector: 'app-scoreboard',
@@ -27,6 +33,7 @@ import {ScoreCell} from '../../models/scoreCell.model';
 })
 export class Scoreboard implements OnInit, OnDestroy {
     tournamentId$: Observable<string | null>
+    selectedTournament$: Observable<TournamentModel | null>
     playersState$: Observable<string[]>
     bouldersState$: Observable<number[]>
     resultsState$: Observable<ScoreboardState>
@@ -42,6 +49,7 @@ export class Scoreboard implements OnInit, OnDestroy {
         this.playersState$ = this.store.select(selectPlayers)
         this.bouldersState$ = this.store.select(selectBoulders)
         this.resultsState$ = this.store.select(selectScoreboardState)
+        this.selectedTournament$ = this.store.select(selectSelectedTournament)
         this.tournamentId = ""
     }
 
@@ -54,6 +62,7 @@ export class Scoreboard implements OnInit, OnDestroy {
             .pipe(debounceTime(1000))
             .subscribe(event => {
                 const resultDto: Result = {
+                    type: "BOULDER",
                     zone: event.result.zoneDone,
                     top: event.result.topDone,
                     zoneAttempts: event.result.zoneAttempts,
@@ -71,15 +80,17 @@ export class Scoreboard implements OnInit, OnDestroy {
         const initSub = combineLatest([
             this.tournamentId$,
             this.playersState$,
-            this.bouldersState$
+            this.bouldersState$,
+            this.selectedTournament$
         ])
             .pipe(
-                filter(([id, players, boulders]) => !!id && players.length > 0 && boulders.length > 0)
+                filter(([id, players, boulders, selectedTournament]) =>
+                    !!id && players.length > 0 && boulders.length > 0 && !!selectedTournament)
             )
-            .subscribe(([tournamentId, players, boulders]) => {
+            .subscribe(([tournamentId, players, boulders, selectedTournament]) => {
                 this.tournamentId = tournamentId as string
                 this.store.dispatch(initializeScoreboard({ players, boulders }));
-                this.tournamentService.connect(tournamentId as string);
+                this.tournamentService.connect(tournamentId as string, (selectedTournament as TournamentModel).type);
 
                 // Subscribe once the tournament is selected
                 const resultSub = this.tournamentService.result$.subscribe(result => {

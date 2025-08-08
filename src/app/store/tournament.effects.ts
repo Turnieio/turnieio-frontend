@@ -5,6 +5,7 @@ import {catchError, map, mergeMap, tap} from 'rxjs/operators';
 import {TournamentService} from '../services/tournament-service';
 import {updateScoreFailure, updateScoreRemote, updateScoreSuccess} from './scoreboard.actions';
 import {of} from 'rxjs';
+import {updateLeadScoreRemote} from './leadScoreboard.actions';
 
 @Injectable()
 export class TournamentEffects {
@@ -26,7 +27,19 @@ export class TournamentEffects {
         this.actions$.pipe(
             ofType(updateScoreRemote),
             mergeMap(action =>
-                this.tournamentService.sendBoulderResult(action.result).pipe(
+                this.tournamentService.sendAnyResult(action.result).pipe(
+                    map(() => updateScoreSuccess()),
+                    catchError(error => of(updateScoreFailure({ error })))
+                )
+            )
+        )
+    )
+
+    sendLeadScore$ = createEffect(() =>
+        this.actions$.pipe(
+            ofType(updateLeadScoreRemote),
+            mergeMap(action =>
+                this.tournamentService.sendAnyResult(action.result).pipe(
                     map(() => updateScoreSuccess()),
                     catchError(error => of(updateScoreFailure({ error })))
                 )

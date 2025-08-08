@@ -9,7 +9,6 @@ export const leadScoreboardReducer = createReducer(
     initialLeadScoreboardState,
 
     on(initializeLeadScoreboard, (state: LeadScoreboardState, { players }): LeadScoreboardState => {
-        console.log(players)
         const newState: LeadScoreboardState = {}
         players.forEach(player => {
             newState[player] = {
@@ -43,11 +42,6 @@ function updateLeadScoreFunction(state: LeadScoreboardState, result: Result): Le
         ...newState[player],
         resultPoints: result.points
     }
-
-    // Recalculate resultPoints
-    // const resultPoints = Object.values(newState[player].boulders)
-    //     .reduce((sum, cell) => sum + cell.boulderPoints, 0);
-    // newState[player].resultPoints = resultPoints
 
     return newState
 }

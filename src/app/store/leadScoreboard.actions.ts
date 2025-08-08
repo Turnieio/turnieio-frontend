@@ -1,5 +1,6 @@
 import {createAction, props} from '@ngrx/store';
 import {Result} from '../models/result.model';
+import {LeadResult} from '../models/leadResult.model';
 
 export const initializeLeadScoreboard = createAction(
     '[LeadScoreboard] Initialize Lead',
@@ -9,6 +10,11 @@ export const initializeLeadScoreboard = createAction(
 export const updateLeadScore = createAction(
     '[LeadScoreboard] Update Lead Score',
     props<{ result: Result }>()
+)
+
+export const updateLeadScoreRemote = createAction(
+    '[LeadScoreboard] Update Lead Score Remote',
+    props<{ result: LeadResult }>()
 )
 
 export const loadLeadResults = createAction(
