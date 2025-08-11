@@ -51,25 +51,29 @@ export abstract class BaseScoreboardComponent<TEvent, TResult> implements OnInit
         this.subscriptions.add(initSub)
     }
 
-    protected getInitObservable(): Observable<any> {
-
-        return combineLatest([
-            this.tournamentId$,
-            this.playersState$,
-            this.selectedTournament$
-        ])
+    protected getInitObservable() {
+        return combineLatest({
+            id: this.tournamentId$,
+            players: this.playersState$,
+            selectedTournament: this.selectedTournament$
+        })
     }
 
     protected initFilter() {
-        return filter(([id, players, selectedTournament]: any) =>
-            !!id && players.length > 0 && !!selectedTournament
-        )
+        switch (this.tournamentType) {
+            case "BOULDER":
+                return filter(({id, players, boulders, selectedTournament}: any) =>
+                    !!id && players.length > 0 && boulders.length > 0 && !!selectedTournament)
+            case "LEAD":
+            default:
+                return filter(({id, players, selectedTournament}: any) =>
+                !!id && players.length > 0 && !!selectedTournament)
+        }
     }
 
-    protected handleInit([tournamentId, players, selectedTournament]: any): void {
-        this.tournamentId = tournamentId as string
-        this.initializeStore(players)
-        this.tournamentService.connect(tournamentId as string, (selectedTournament as TournamentModel).type)
+    protected handleInit(values: any): void {
+        this.initializeStore(values.players)
+        this.tournamentService.connect(this.tournamentId, this.tournamentType)
         this.subscribeResults()
     }
 

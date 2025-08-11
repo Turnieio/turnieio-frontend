@@ -1,7 +1,6 @@
 import {Component} from '@angular/core';
 import {Observable} from 'rxjs';
 import {Store} from '@ngrx/store';
-import {selectPlayers, selectSelectedTournament, selectSelectedTournamentId} from '../../store/tournament.selector';
 import {
     initializeLeadScoreboard, loadLeadResults, updateLeadScore, updateLeadScoreRemote
 } from '../../store/leadScoreboard.actions';
