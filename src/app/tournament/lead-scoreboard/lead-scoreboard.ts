@@ -1,5 +1,5 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
-import {combineLatest, debounceTime, filter, Observable, Subject, Subscription} from 'rxjs';
+import {Component} from '@angular/core';
+import {Observable} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {selectPlayers, selectSelectedTournament, selectSelectedTournamentId} from '../../store/tournament.selector';
 import {
@@ -11,87 +11,60 @@ import {selectLeadScoreboardState} from '../../store/leadScoreboard.selectors';
 import {AsyncPipe} from '@angular/common';
 import {LeadScoreboardTable} from './lead-scoreboard-table/lead-scoreboard-table';
 import {LeadResult} from '../../models/leadResult.model';
-import {TournamentModel} from '../../models/tournament.model';
+import {BaseScoreboardComponent} from '../BaseScoreboardComponent';
+import {LeadEvent} from '../../models/events/LeadEvent';
 
 @Component({
     selector: 'app-lead-scoreboard',
-    imports: [
-        AsyncPipe,
-        LeadScoreboardTable
-    ],
     templateUrl: './lead-scoreboard.html',
+    styleUrls: ['./lead-scoreboard.css'],
     standalone: true,
-    styleUrl: './lead-scoreboard.css'
+    imports: [AsyncPipe, LeadScoreboardTable]
 })
-export class LeadScoreboard implements OnInit, OnDestroy {
-    tournamentId$: Observable<string | null>
-    selectedTournament$: Observable<TournamentModel | null>
-    playersState$: Observable<string[]>
-    resultsState$: Observable<LeadScoreboardState>
-    tournamentId: string
-    private subscriptions = new Subscription()
-    private scoreChanges$ = new Subject<{ player: string; points: number }>()
+export class LeadScoreboard
+    extends BaseScoreboardComponent<LeadEvent, LeadResult> {
 
-    constructor(
-        private tournamentService: TournamentService,
-        private store: Store
-    ) {
-        this.tournamentId$ = this.store.select(selectSelectedTournamentId)
-        this.playersState$ = this.store.select(selectPlayers)
-        this.resultsState$ = this.store.select(selectLeadScoreboardState)
-        this.selectedTournament$ = this.store.select(selectSelectedTournament)
-        this.tournamentId = ""
+    resultsState$: Observable<LeadScoreboardState>
+
+    constructor(tournamentService: TournamentService, store: Store) {
+        super(
+            tournamentService,
+            store
+        )
+        this.resultsState$ = store.select(selectLeadScoreboardState)
     }
 
-    handleResult(event: {player: string, points: number}) {
+    handleResult(event: LeadEvent) {
         this.scoreChanges$.next(event)
     }
 
-    ngOnInit() {
-        const scoreDebounceSub = this.scoreChanges$
-            .pipe(debounceTime(1000))
-            .subscribe(event => {
-                const resultDto: LeadResult = {
-                    type: "LEAD",
-                    tournamentId: this.tournamentId,
-                    playerName: event.player,
-                    points: event.points
-                }
-                this.store.dispatch(updateLeadScoreRemote({result: resultDto}))
-            })
-        this.subscriptions.add(scoreDebounceSub)
-
-        const initSub = combineLatest([
-            this.tournamentId$, this.playersState$, this.selectedTournament$
-        ])
-            .pipe(
-                filter(([id, players, selectedTournament]) =>
-                    !!id && players.length > 0 && !!selectedTournament)
-            )
-            .subscribe(([tournamentId, players, selectedTournament]) => {
-                this.tournamentId = tournamentId as string
-                this.store.dispatch(initializeLeadScoreboard({ players }));
-                this.tournamentService.connect(tournamentId as string, (selectedTournament as TournamentModel).type);
-
-                // Subscribe once the tournament is selected
-                const resultSub = this.tournamentService.result$.subscribe(result => {
-                    this.store.dispatch(updateLeadScore({ result }));
-                });
-
-                const resultsSub = this.tournamentService.results$.subscribe(results => {
-                    this.store.dispatch(loadLeadResults({ results }));
-                });
-
-                this.subscriptions.add(resultSub);
-                this.subscriptions.add(resultsSub);
-            });
-
-        this.subscriptions.add(initSub);
+    toDto(event: LeadEvent): LeadResult {
+        return {
+            type: 'LEAD',
+            tournamentId: this.tournamentId,
+            playerName: event.player,
+            points: event.points
+        }
     }
 
-    ngOnDestroy(): void {
-        this.subscriptions?.unsubscribe()
+    initializeStore(players: string[]) {
+        this.store.dispatch(initializeLeadScoreboard({ players }))
     }
 
+    updateRemote(result: LeadResult) {
+        this.store.dispatch(updateLeadScoreRemote({ result }))
+    }
 
+    subscribeResults() {
+        const resultSub = this.tournamentService.result$.subscribe(result => {
+            this.store.dispatch(updateLeadScore({ result }))
+        })
+
+        const resultsSub = this.tournamentService.results$.subscribe(results => {
+            this.store.dispatch(loadLeadResults({ results }))
+        })
+
+        this.subscriptions.add(resultSub)
+        this.subscriptions.add(resultsSub)
+    }
 }

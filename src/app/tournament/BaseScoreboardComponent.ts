@@ -1,0 +1,79 @@
+import {Directive, OnDestroy, OnInit} from '@angular/core';
+import {combineLatest, debounceTime, filter, Observable, Subject, Subscription} from 'rxjs';
+import {TournamentModel} from '../models/tournament.model';
+import {Store} from '@ngrx/store';
+import {TournamentService} from '../services/tournament-service';
+import {selectPlayers, selectSelectedTournament, selectSelectedTournamentId} from '../store/tournament.selector';
+
+@Directive()
+export abstract class BaseScoreboardComponent<TEvent, TResult> implements OnInit, OnDestroy {
+    tournamentId$: Observable<string | null>
+    selectedTournament$: Observable<TournamentModel | null>
+    playersState$: Observable<string[]>
+    protected tournamentId: string = ''
+    protected tournamentType: string = ''
+    protected subscriptions = new Subscription()
+    protected scoreChanges$ = new Subject<TEvent>()
+
+    protected constructor(
+        protected tournamentService: TournamentService,
+        protected store: Store
+    ) {
+        this.tournamentId$ = store.select(selectSelectedTournamentId)
+        this.playersState$ = store.select(selectPlayers)
+        this.selectedTournament$ = store.select(selectSelectedTournament)
+    }
+
+    abstract handleResult(event: TEvent): void
+    abstract toDto(event: TEvent): TResult
+    abstract initializeStore(players: string[], extra?: any): void
+    abstract updateRemote(result: TResult): void
+    abstract subscribeResults(): void
+
+    ngOnInit(): void {
+        this.selectedTournament$.subscribe(tournament => {
+            this.tournamentType = (tournament as TournamentModel).type
+            this.tournamentId = (tournament as TournamentModel).name
+        })
+
+        const scoreDebounceSub = this.scoreChanges$
+            .pipe(debounceTime(1000))
+            .subscribe(event => {
+                this.updateRemote(this.toDto(event))
+            })
+
+        this.subscriptions.add(scoreDebounceSub)
+
+        const initSub = this.getInitObservable()
+            .pipe(this.initFilter())
+            .subscribe(values => this.handleInit(values))
+
+        this.subscriptions.add(initSub)
+    }
+
+    protected getInitObservable(): Observable<any> {
+
+        return combineLatest([
+            this.tournamentId$,
+            this.playersState$,
+            this.selectedTournament$
+        ])
+    }
+
+    protected initFilter() {
+        return filter(([id, players, selectedTournament]: any) =>
+            !!id && players.length > 0 && !!selectedTournament
+        )
+    }
+
+    protected handleInit([tournamentId, players, selectedTournament]: any): void {
+        this.tournamentId = tournamentId as string
+        this.initializeStore(players)
+        this.tournamentService.connect(tournamentId as string, (selectedTournament as TournamentModel).type)
+        this.subscribeResults()
+    }
+
+    ngOnDestroy(): void {
+        this.subscriptions.unsubscribe();
+    }
+}
