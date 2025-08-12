@@ -4,8 +4,8 @@ import {ScoreboardState} from '../../models/scoreboard/state/ScoreboardState.mod
 import {FormsModule} from '@angular/forms';
 import {Result} from '../../models/scoreboard/results/result.model';
 import {combineLatest, Observable} from 'rxjs';
-import {ScoreboardTable} from './scoreboard-table/scoreboard-table';
-import {Leaderboard} from './scoreboard-leaderboard/leaderboard';
+import {BoulderTable} from './boulder-table/boulder-table';
+import {BoulderLeaderboard} from './boulder-leaderboard/boulder-leaderboard';
 import {Store} from '@ngrx/store';
 import {selectScoreboardState} from '../../store/scoreboard/selectors/scoreboard.selectors';
 import {initializeScoreboard, loadResults, updateScore, updateScoreRemote} from '../../store/scoreboard/actions/scoreboard.actions';
@@ -21,7 +21,7 @@ import {BoulderEvent} from '../../models/scoreboard/events/BoulderEvent';
     templateUrl: './scoreboard.html',
     styleUrls: ['./scoreboard.css'],
     standalone: true,
-    imports: [FormsModule, ScoreboardTable, Leaderboard, AsyncPipe]
+    imports: [FormsModule, BoulderTable, BoulderLeaderboard, AsyncPipe]
 })
 export class Scoreboard
     extends BaseScoreboardComponent<BoulderEvent, Result> {

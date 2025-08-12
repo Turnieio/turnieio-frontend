@@ -1,16 +1,16 @@
 <div id="body">
 
-    <app-scoreboard-table
+    <app-boulder-table
         [playersState]="playersState$ | async"
         [bouldersState]="bouldersState$ | async"
         [resultsState]="resultsState$ | async"
         (sendResult)="handleResult($event)">
-    </app-scoreboard-table>
+    </app-boulder-table>
 
-    <app-leaderboard
+    <app-boulder-leaderboard
         [playersState]="playersState$ | async"
         [bouldersState]="bouldersState$ | async"
         [resultsState]="resultsState$ | async">
-    </app-leaderboard>
+    </app-boulder-leaderboard>
 
 </div>

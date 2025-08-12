@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {TournamentService} from '../../services/tournament-service';
-import {Scoreboard} from '../scoreboard/scoreboard';
+import {Scoreboard} from '../boulder-scoreboard/scoreboard';
 import {TournamentModel} from '../../models/tournament/tournament.model';
 import {Store} from '@ngrx/store';
 import {

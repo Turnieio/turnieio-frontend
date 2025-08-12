@@ -5,17 +5,17 @@ import {NgIf} from '@angular/common';
 import {ScoreCell} from '../../../models/scoreboard/results/scoreCell.model';
 
 @Component({
-    selector: 'app-scoreboard-table',
+    selector: 'app-boulder-table',
     imports: [
         ReactiveFormsModule,
         FormsModule,
         NgIf
     ],
-    templateUrl: './scoreboard-table.html',
+    templateUrl: './boulder-table.html',
     standalone: true,
-    styleUrl: './scoreboard-table.css'
+    styleUrl: './boulder-table.css'
 })
-export class ScoreboardTable implements OnChanges {
+export class BoulderTable implements OnChanges {
     @Input() playersState: string[] | null = null
     @Input() bouldersState: number[] | null = null
     @Input() resultsState: ScoreboardState | null = null

@@ -8,7 +8,7 @@ import {TournamentService} from '../../services/tournament-service';
 import {LeadScoreboardState} from '../../models/scoreboard/state/LeadScoreboardState.model';
 import {selectLeadScoreboardState} from '../../store/scoreboard/selectors/leadScoreboard.selectors';
 import {AsyncPipe} from '@angular/common';
-import {LeadScoreboardTable} from './lead-scoreboard-table/lead-scoreboard-table';
+import {LeadTable} from './lead-table/lead-table';
 import {LeadResult} from '../../models/scoreboard/results/leadResult.model';
 import {BaseScoreboardComponent} from '../BaseScoreboardComponent';
 import {LeadEvent} from '../../models/scoreboard/events/LeadEvent';
@@ -18,7 +18,7 @@ import {LeadEvent} from '../../models/scoreboard/events/LeadEvent';
     templateUrl: './lead-scoreboard.html',
     styleUrls: ['./lead-scoreboard.css'],
     standalone: true,
-    imports: [AsyncPipe, LeadScoreboardTable]
+    imports: [AsyncPipe, LeadTable]
 })
 export class LeadScoreboard
     extends BaseScoreboardComponent<LeadEvent, LeadResult> {

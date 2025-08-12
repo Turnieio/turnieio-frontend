@@ -3,15 +3,15 @@ import {LeadScoreboardState} from '../../../models/scoreboard/state/LeadScoreboa
 import {FormsModule} from '@angular/forms';
 
 @Component({
-    selector: 'app-lead-scoreboard-table',
+    selector: 'app-lead-table',
     imports: [
         FormsModule
     ],
-    templateUrl: './lead-scoreboard-table.html',
+    templateUrl: './lead-table.html',
     standalone: true,
-    styleUrl: './lead-scoreboard-table.css'
+    styleUrl: './lead-table.css'
 })
-export class LeadScoreboardTable implements OnChanges {
+export class LeadTable implements OnChanges {
     @Input() playersState: string[] | null = null
     @Input() bouldersState: number[] | null = null
     @Input() resultsState: LeadScoreboardState | null = null

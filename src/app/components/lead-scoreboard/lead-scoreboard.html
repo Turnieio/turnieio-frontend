@@ -1,10 +1,10 @@
 <div id="body">
 
-    <app-lead-scoreboard-table
+    <app-lead-table
         [playersState]="playersState$ | async"
         [resultsState]="resultsState$ | async"
         (sendResult)="handleResult($event)">
-    </app-lead-scoreboard-table>
+    </app-lead-table>
 
 <!--    <app-lead-scoreboard-leaderboard-->
 <!--        [playersState]="playersState$ | async"-->

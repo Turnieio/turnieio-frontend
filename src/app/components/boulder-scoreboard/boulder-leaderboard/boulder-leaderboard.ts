@@ -3,15 +3,15 @@ import {ScoreboardState} from '../../../models/scoreboard/state/ScoreboardState.
 import {NgIf} from '@angular/common';
 
 @Component({
-    selector: 'app-leaderboard',
+    selector: 'app-boulder-leaderboard',
     imports: [
         NgIf
     ],
-    templateUrl: './leaderboard.html',
+    templateUrl: './boulder-leaderboard.html',
     standalone: true,
-    styleUrl: './leaderboard.css'
+    styleUrl: './boulder-leaderboard.css'
 })
-export class Leaderboard {
+export class BoulderLeaderboard {
     @Input() playersState: string[] | null = null
     @Input() bouldersState: number[] | null = null
     @Input() resultsState: ScoreboardState | null = null
