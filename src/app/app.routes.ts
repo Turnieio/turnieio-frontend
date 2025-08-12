@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
-import {TournamentCreate} from './tournament/tournament-create/tournament-create';
-import {Scoreboard} from './tournament/scoreboard/scoreboard';
-import {Tournament} from './tournament/tournament/tournament';
+import {TournamentCreate} from './components/tournament-create/tournament-create';
+import {Scoreboard} from './components/scoreboard/scoreboard';
+import {Tournament} from './components/tournament/tournament';
 
 export const routes: Routes = [
     { path: '', component: Tournament},

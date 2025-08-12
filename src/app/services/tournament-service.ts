@@ -3,9 +3,9 @@ import { HttpClient } from '@angular/common/http';
 import { Client, Message, over } from 'stompjs';
 import SockJS from 'sockjs-client/dist/sockjs'
 import {Observable, of, Subject, throwError} from 'rxjs';
-import { Result } from '../models/result.model';
-import {TournamentModel} from '../models/tournament.model';
-import {AnyResult} from '../models/AnyResult';
+import { Result } from '../models/scoreboard/results/result.model';
+import {TournamentModel} from '../models/tournament/tournament.model';
+import {AnyResult} from '../models/scoreboard/results/AnyResult';
 
 @Injectable({ providedIn: 'root' })
 export class TournamentService {
