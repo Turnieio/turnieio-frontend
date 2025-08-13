@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { Result } from '../../../models/scoreboard/results/result.model';
+import { BoulderResult } from '../../../models/scoreboard/results/result.model';
 
 export const initializeScoreboard = createAction(
     '[BoulderScoreboard] Initialize',
@@ -8,12 +8,12 @@ export const initializeScoreboard = createAction(
 
 export const updateScore = createAction(
     '[BoulderScoreboard] Update Score',
-    props<{ result: Result }>()
+    props<{ result: BoulderResult }>()
 )
 
 export const updateScoreRemote = createAction(
     '[BoulderScoreboard] Update Score Remote',
-    props<{ result: Result }>()
+    props<{ result: BoulderResult }>()
 )
 
 export const updateScoreSuccess = createAction(
@@ -27,5 +27,5 @@ export const updateScoreFailure = createAction(
 
 export const loadResults = createAction(
     '[BoulderScoreboard] Load Results',
-    props<{ results: Result[] }>()
+    props<{ results: BoulderResult[] }>()
 )

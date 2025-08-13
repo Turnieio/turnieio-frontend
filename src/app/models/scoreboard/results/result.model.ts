@@ -1,4 +1,4 @@
-export interface Result {
+export interface BoulderResult {
     type: string
     zone: boolean
     top: boolean

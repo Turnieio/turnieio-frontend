@@ -1,7 +1,7 @@
 import { createReducer, on } from '@ngrx/store';
 import {ScoreboardState} from '../../../models/scoreboard/state/ScoreboardState.model';
 import {initializeScoreboard, loadResults, updateScore, updateScoreRemote} from '../actions/scoreboard.actions';
-import {Result} from '../../../models/scoreboard/results/result.model';
+import {BoulderResult} from '../../../models/scoreboard/results/result.model';
 
 const initialScoreboardState: ScoreboardState = {}
 
@@ -44,7 +44,7 @@ export const scoreboardReducer = createReducer(
     )
 )
 
-function updateScoreFunction(state: ScoreboardState, result: Result): ScoreboardState  {
+function updateScoreFunction(state: ScoreboardState, result: BoulderResult): ScoreboardState  {
     const player = result.playerName
     const boulder = result.boulderNumber
 

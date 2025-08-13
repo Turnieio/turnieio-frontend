@@ -2,7 +2,7 @@ import {Component} from '@angular/core';
 import {TournamentService} from '../../services/tournament-service';
 import {ScoreboardState} from '../../models/scoreboard/state/ScoreboardState.model';
 import {FormsModule} from '@angular/forms';
-import {Result} from '../../models/scoreboard/results/result.model';
+import {BoulderResult} from '../../models/scoreboard/results/result.model';
 import {combineLatest, Observable} from 'rxjs';
 import {BoulderTable} from './boulder-table/boulder-table';
 import {BoulderLeaderboard} from './boulder-leaderboard/boulder-leaderboard';
@@ -24,7 +24,7 @@ import {BoulderEvent} from '../../models/scoreboard/events/BoulderEvent';
     imports: [FormsModule, BoulderTable, BoulderLeaderboard, AsyncPipe]
 })
 export class BoulderScoreboard
-    extends BaseScoreboardComponent<BoulderEvent, Result> {
+    extends BaseScoreboardComponent<BoulderEvent, BoulderResult> {
 
     resultsState$: Observable<ScoreboardState>
     bouldersState$: Observable<number[]>
@@ -57,7 +57,7 @@ export class BoulderScoreboard
         this.subscribeResults()
     }
 
-    toDto(event: BoulderEvent): Result {
+    toDto(event: BoulderEvent): BoulderResult {
         return {
             type: 'BOULDER',
             zone: event.result.zoneDone,
@@ -75,7 +75,7 @@ export class BoulderScoreboard
         this.store.dispatch(initializeScoreboard({ players, boulders: boulders! }))
     }
 
-    updateRemote(result: Result) {
+    updateRemote(result: BoulderResult) {
         this.store.dispatch(updateScoreRemote({ result }))
     }
 

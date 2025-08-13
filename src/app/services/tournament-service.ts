@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Client, Message, over } from 'stompjs';
 import SockJS from 'sockjs-client/dist/sockjs'
 import {Observable, of, Subject, throwError} from 'rxjs';
-import { Result } from '../models/scoreboard/results/result.model';
+import { BoulderResult } from '../models/scoreboard/results/result.model';
 import {TournamentModel} from '../models/tournament/tournament.model';
 import {AnyResult} from '../models/scoreboard/results/AnyResult';
 
@@ -16,9 +16,9 @@ export class TournamentService {
     private tournamentId: string | null = null
     private tournamentType: string | null = null
 
-    private resultSubject = new Subject<Result>()
+    private resultSubject = new Subject<BoulderResult>()
     public result$ = this.resultSubject.asObservable()
-    private resultsSubject = new Subject<Result[]>()
+    private resultsSubject = new Subject<BoulderResult[]>()
     public results$ = this.resultsSubject.asObservable()
 
     constructor(private http: HttpClient) {}
@@ -28,9 +28,10 @@ export class TournamentService {
     }
 
     fetchScoreboard(tournamentId: string) {
-        return this.http.get<Result[]>(`http://${this.tempHost}/api/scores/results/${tournamentId}`)
+        return this.http.get<BoulderResult[]>(`http://${this.tempHost}/api/scores/results/${tournamentId}`)
     }
 
+    //TODO: remove tournamentType - no needed (backend handles any result)
     connect(tournamentId: string, tournamentType: string) {
         this.tournamentId = tournamentId
         this.tournamentType = tournamentType
@@ -43,42 +44,24 @@ export class TournamentService {
             const socket = new SockJS(`http://${this.tempHost}/ws-scoreboard`)
             this.stompClient = over(socket)
             this.stompClient.connect({}, () =>
-                this.subscribe(tournamentId, tournamentType))
+                this.subscribe(tournamentId))
         } else {
-            this.subscribe(tournamentId, tournamentType)
+            this.subscribe(tournamentId)
         }
     }
 
-    private subscribe(tournamentId: string, tournamentType: string) {
+    private subscribe(tournamentId: string) {
         if (this.stompClient) {
-            //TODO: send to different topic based on tournamentType
-            switch (tournamentType) {
-                case "LEAD": {
-                    this.currentSubscription = this.stompClient.subscribe(
-                        `/topic/results/${tournamentId}`,
-                        (message: Message) => {
-                            const result = JSON.parse(message.body)
-                            this.resultSubject.next(result)
-                        }
-                    )
-                    break;
-                }
-                case "BOULDER": {
-                    this.currentSubscription = this.stompClient.subscribe(
-                        `/topic/results/${tournamentId}`,
-                        (message: Message) => {
-                            const result = JSON.parse(message.body)
-                            this.resultSubject.next(result)
-                        }
-                    )
-                    break;
-                }
-                default: { console.log("default tournament type subscription"); break; }
+            this.currentSubscription = this.stompClient.subscribe(
+                `/topic/results/${tournamentId}`,
+                (message: Message) => {
+                    const result = JSON.parse(message.body)
+                    this.resultSubject.next(result)
+                })
             }
 
             this.fetchScoreboard(tournamentId)
                 .subscribe(results => this.resultsSubject.next(results))
-        }
     }
 
     unsubscribe() {

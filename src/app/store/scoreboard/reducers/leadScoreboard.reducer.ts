@@ -1,7 +1,7 @@
 import {LeadScoreboardState} from '../../../models/scoreboard/state/LeadScoreboardState.model';
 import {createReducer, on} from '@ngrx/store';
 import {initializeLeadScoreboard, loadLeadResults, updateLeadScore} from '../actions/leadScoreboard.actions';
-import {Result} from '../../../models/scoreboard/results/result.model';
+import {BoulderResult} from '../../../models/scoreboard/results/result.model';
 
 const initialLeadScoreboardState: LeadScoreboardState = {}
 
@@ -31,7 +31,7 @@ export const leadScoreboardReducer = createReducer(
 
 )
 
-function updateLeadScoreFunction(state: LeadScoreboardState, result: Result): LeadScoreboardState  {
+function updateLeadScoreFunction(state: LeadScoreboardState, result: BoulderResult): LeadScoreboardState  {
     const player = result.playerName
 
     const newState = { ...state }

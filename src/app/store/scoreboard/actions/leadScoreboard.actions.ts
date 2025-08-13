@@ -1,5 +1,5 @@
 import {createAction, props} from '@ngrx/store';
-import {Result} from '../../../models/scoreboard/results/result.model';
+import {BoulderResult} from '../../../models/scoreboard/results/result.model';
 import {LeadResult} from '../../../models/scoreboard/results/leadResult.model';
 
 export const initializeLeadScoreboard = createAction(
@@ -9,7 +9,7 @@ export const initializeLeadScoreboard = createAction(
 
 export const updateLeadScore = createAction(
     '[LeadScoreboard] Update Lead Score',
-    props<{ result: Result }>()
+    props<{ result: BoulderResult }>()
 )
 
 export const updateLeadScoreRemote = createAction(
@@ -19,5 +19,5 @@ export const updateLeadScoreRemote = createAction(
 
 export const loadLeadResults = createAction(
     '[LeadScoreboard] Load Lead Results',
-    props<{ results: Result[] }>()
+    props<{ results: BoulderResult[] }>()
 )

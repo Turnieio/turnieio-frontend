@@ -1,4 +1,4 @@
-import {Result} from './result.model';
+import {BoulderResult} from './result.model';
 import {LeadResult} from './leadResult.model';
 
-export type AnyResult = Result | LeadResult
+export type AnyResult = BoulderResult | LeadResult
