@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {TournamentService} from '../../services/tournament-service';
-import {Scoreboard} from '../boulder-scoreboard/scoreboard';
+import {BoulderScoreboard} from '../boulder-scoreboard/boulder-scoreboard';
 import {TournamentModel} from '../../models/tournament/tournament.model';
 import {Store} from '@ngrx/store';
 import {
@@ -16,7 +16,7 @@ import {LeadScoreboard} from '../lead-scoreboard/lead-scoreboard';
 @Component({
     selector: 'app-tournament',
     imports: [
-        Scoreboard,
+        BoulderScoreboard,
         AsyncPipe,
         NgIf,
         LeadScoreboard

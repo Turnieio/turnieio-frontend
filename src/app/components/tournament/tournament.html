@@ -27,12 +27,12 @@
     </div>
 
     <div id="main-content">
-        <h1 id="room-title">Live Scoreboard</h1>
+        <h1 id="room-title">Live BoulderScoreboard</h1>
 
 
         @switch (selectedTournamentType) {
             @case ("BOULDER") {
-                <app-scoreboard></app-scoreboard>
+                <app-boulder-scoreboard></app-boulder-scoreboard>
             }
             @case ("LEAD") {
                 <app-lead-scoreboard></app-lead-scoreboard>

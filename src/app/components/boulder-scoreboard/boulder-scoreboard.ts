@@ -17,13 +17,13 @@ import {BaseScoreboardComponent} from '../BaseScoreboardComponent';
 import {BoulderEvent} from '../../models/scoreboard/events/BoulderEvent';
 
 @Component({
-    selector: 'app-scoreboard',
-    templateUrl: './scoreboard.html',
-    styleUrls: ['./scoreboard.css'],
+    selector: 'app-boulder-scoreboard',
+    templateUrl: './boulder-scoreboard.html',
+    styleUrls: ['./boulder-scoreboard.css'],
     standalone: true,
     imports: [FormsModule, BoulderTable, BoulderLeaderboard, AsyncPipe]
 })
-export class Scoreboard
+export class BoulderScoreboard
     extends BaseScoreboardComponent<BoulderEvent, Result> {
 
     resultsState$: Observable<ScoreboardState>

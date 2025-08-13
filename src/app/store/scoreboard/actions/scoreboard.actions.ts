@@ -2,30 +2,30 @@ import { createAction, props } from '@ngrx/store';
 import { Result } from '../../../models/scoreboard/results/result.model';
 
 export const initializeScoreboard = createAction(
-    '[Scoreboard] Initialize',
+    '[BoulderScoreboard] Initialize',
     props<{ players: string[]; boulders: number[] }>()
 )
 
 export const updateScore = createAction(
-    '[Scoreboard] Update Score',
+    '[BoulderScoreboard] Update Score',
     props<{ result: Result }>()
 )
 
 export const updateScoreRemote = createAction(
-    '[Scoreboard] Update Score Remote',
+    '[BoulderScoreboard] Update Score Remote',
     props<{ result: Result }>()
 )
 
 export const updateScoreSuccess = createAction(
-    '[Scoreboard] Update Score Success'
+    '[BoulderScoreboard] Update Score Success'
 )
 
 export const updateScoreFailure = createAction(
-    '[Scoreboard] Update Score Failure',
+    '[BoulderScoreboard] Update Score Failure',
     props<{ error: any }>()
 )
 
 export const loadResults = createAction(
-    '[Scoreboard] Load Results',
+    '[BoulderScoreboard] Load Results',
     props<{ results: Result[] }>()
 )
