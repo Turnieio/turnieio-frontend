@@ -56,11 +56,13 @@ export class LeadScoreboard
 
     subscribeResults() {
         const resultSub = this.tournamentService.result$.subscribe(result => {
-            this.store.dispatch(updateLeadScore({ result }))
+            const leadResult = result as LeadResult
+            this.store.dispatch(updateLeadScore({ result: leadResult }))
         })
 
         const resultsSub = this.tournamentService.results$.subscribe(results => {
-            this.store.dispatch(loadLeadResults({ results }))
+            const leadResults = results as LeadResult[]
+            this.store.dispatch(loadLeadResults({ results: leadResults }))
         })
 
         this.subscriptions.add(resultSub)

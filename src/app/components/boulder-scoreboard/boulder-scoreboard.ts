@@ -81,11 +81,13 @@ export class BoulderScoreboard
 
     subscribeResults() {
         const resultSub = this.tournamentService.result$.subscribe(result => {
-            this.store.dispatch(updateScore({ result }))
+            const boulderResult = result as BoulderResult
+            this.store.dispatch(updateScore({ result: boulderResult }))
         })
 
         const resultsSub = this.tournamentService.results$.subscribe(results => {
-            this.store.dispatch(loadResults({ results }))
+            const boulderResults = results as BoulderResult[]
+            this.store.dispatch(loadResults({ results: boulderResults }))
         })
 
         this.subscriptions.add(resultSub)

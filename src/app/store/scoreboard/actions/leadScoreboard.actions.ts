@@ -9,7 +9,7 @@ export const initializeLeadScoreboard = createAction(
 
 export const updateLeadScore = createAction(
     '[LeadScoreboard] Update Lead Score',
-    props<{ result: BoulderResult }>()
+    props<{ result: LeadResult }>()
 )
 
 export const updateLeadScoreRemote = createAction(
@@ -19,5 +19,5 @@ export const updateLeadScoreRemote = createAction(
 
 export const loadLeadResults = createAction(
     '[LeadScoreboard] Load Lead Results',
-    props<{ results: BoulderResult[] }>()
+    props<{ results: LeadResult[] }>()
 )

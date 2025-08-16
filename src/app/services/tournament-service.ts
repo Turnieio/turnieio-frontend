@@ -3,7 +3,6 @@ import { HttpClient } from '@angular/common/http';
 import { Client, Message, over } from 'stompjs';
 import SockJS from 'sockjs-client/dist/sockjs'
 import {Observable, of, Subject, throwError} from 'rxjs';
-import { BoulderResult } from '../models/scoreboard/results/result.model';
 import {TournamentModel} from '../models/tournament/tournament.model';
 import {AnyResult} from '../models/scoreboard/results/AnyResult';
 
@@ -16,9 +15,9 @@ export class TournamentService {
     private tournamentId: string | null = null
     private tournamentType: string | null = null
 
-    private resultSubject = new Subject<BoulderResult>()
+    private resultSubject = new Subject<AnyResult>()
     public result$ = this.resultSubject.asObservable()
-    private resultsSubject = new Subject<BoulderResult[]>()
+    private resultsSubject = new Subject<AnyResult[]>()
     public results$ = this.resultsSubject.asObservable()
 
     constructor(private http: HttpClient) {}
@@ -28,7 +27,7 @@ export class TournamentService {
     }
 
     fetchScoreboard(tournamentId: string) {
-        return this.http.get<BoulderResult[]>(`http://${this.tempHost}/api/scores/results/${tournamentId}`)
+        return this.http.get<AnyResult[]>(`http://${this.tempHost}/api/scores/results/${tournamentId}`)
     }
 
     //TODO: remove tournamentType - no needed (backend handles any result)
