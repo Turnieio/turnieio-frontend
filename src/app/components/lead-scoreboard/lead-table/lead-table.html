@@ -1,25 +1,27 @@
 <div id="scoreboard-container">
     @if (playersState?.length) {
         <table>
-        @for (player of playersState; let pi = $index; track pi) {
             <thead>
-                <tr>
-                    <th>{{player}}</th>
-                </tr>
+            <tr>
+                @for (player of playersState; let pi = $index; track pi) {
+                    <th>{{ player }}</th>
+                }
+            </tr>
             </thead>
             <tbody>
             <tr>
-                <td>
-                    <input type="number"
-                           min="0"
-                           value="0"
-                           [name]="'points_' + player"
-                           [(ngModel)]="editableResults[player].resultPoints"
-                           (ngModelChange)="onPointsChange(player)">
-                </td>
+                @for (player of playersState; let pi = $index; track pi) {
+                    <td>
+                        <input type="number"
+                               min="0"
+                               value="0"
+                               [name]="'points_' + player"
+                               [(ngModel)]="editableResults[player].resultPoints"
+                               (ngModelChange)="onPointsChange(player)">
+                    </td>
+                }
             </tr>
             </tbody>
-        }
         </table>
     }
 </div>
