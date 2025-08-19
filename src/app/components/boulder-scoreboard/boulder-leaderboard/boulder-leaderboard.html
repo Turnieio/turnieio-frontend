@@ -3,7 +3,8 @@
         <table>
             <thead>
             <tr>
-                <th></th>
+                <th>Placement</th>
+                <th>Name</th>
                 @for (boulder of bouldersState; let i = $index; track i) {
                     <th>Boulder {{ boulder }}</th>
                 }
@@ -11,15 +12,16 @@
             </tr>
             </thead>
             <tbody>
-                @for (player of playersState; let pi = $index; track pi) {
-                    <tr *ngIf="resultsState?.[player] as playerState">
-                        <td>{{ player }}</td>
+                @for (result of sortedResults; let pi = $index; track pi) {
+                    <tr>
+                        <td>{{ pi + 1 }}</td>
+                        <td>{{ result.player }}</td>
                         @for (boulder of bouldersState; let bi = $index; track bi) {
-                            <td [attr.name]="'points_' + player + boulder">
-                                {{ playerState.boulders[boulder].boulderPoints }}
+                            <td [attr.name]="'points_' + result.player + boulder">
+                                {{ result.boulders[boulder].boulderPoints }}
                             </td>
                         }
-                        <td [attr.name]="'result_points_'">{{ playerState.resultPoints }}</td>
+                        <td [attr.name]="'result_points_'">{{ result.resultPoints }}</td>
                     </tr>
                 }
             </tbody>
