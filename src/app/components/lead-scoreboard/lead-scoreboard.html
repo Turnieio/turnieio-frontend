@@ -6,9 +6,9 @@
         (sendResult)="handleResult($event)">
     </app-lead-table>
 
-<!--    <app-lead-scoreboard-leaderboard-->
-<!--        [playersState]="playersState$ | async"-->
-<!--        [resultsState]="resultsState$ | async">-->
-<!--    </app-lead-scoreboard-leaderboard>-->
+    <app-lead-leaderboard
+        [playersState]="playersState$ | async"
+        [resultsState]="resultsState$ | async">
+    </app-lead-leaderboard>
 
 </div>

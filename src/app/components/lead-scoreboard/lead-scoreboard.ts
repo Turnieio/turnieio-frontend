@@ -12,13 +12,14 @@ import {LeadTable} from './lead-table/lead-table';
 import {LeadResult} from '../../models/scoreboard/results/leadResult.model';
 import {BaseScoreboardComponent} from '../BaseScoreboardComponent';
 import {LeadEvent} from '../../models/scoreboard/events/LeadEvent';
+import {LeadLeaderboard} from './lead-leaderboard/lead-leaderboard';
 
 @Component({
     selector: 'app-lead-scoreboard',
     templateUrl: './lead-scoreboard.html',
     styleUrls: ['./lead-scoreboard.css'],
     standalone: true,
-    imports: [AsyncPipe, LeadTable]
+    imports: [AsyncPipe, LeadTable, LeadLeaderboard]
 })
 export class LeadScoreboard
     extends BaseScoreboardComponent<LeadEvent, LeadResult> {

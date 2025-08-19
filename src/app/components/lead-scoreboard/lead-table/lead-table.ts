@@ -13,7 +13,6 @@ import {FormsModule} from '@angular/forms';
 })
 export class LeadTable implements OnChanges {
     @Input() playersState: string[] | null = null
-    @Input() bouldersState: number[] | null = null
     @Input() resultsState: LeadScoreboardState | null = null
     @Output() sendResult = new EventEmitter<{
         player: string

@@ -1,0 +1,24 @@
+<div id="leaderboard-container">
+    @if (playersState?.length) {
+        <table>
+            <thead>
+            <tr>
+                <th>Placement</th>
+                <th>Name</th>
+                <th>Results</th>
+            </tr>
+            </thead>
+            <tbody>
+                @for (result of sortedResults; let pi = $index; track pi) {
+                    <tr>
+                        <td>{{ pi + 1 }}</td>
+                        <td>{{ result.player }}</td>
+                        <td [attr.name]="'result_points_sorted_'">
+                            {{ result.resultPoints }}
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
