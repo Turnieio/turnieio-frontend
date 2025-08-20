@@ -1,6 +1,8 @@
 export interface TournamentCreateModel {
-    name: string;
+    name: string
     type: string
-    players: string[];
-    boulders: number;
+    stage: string
+    players: string[]
+    boulders: number
+    moves: number
 }

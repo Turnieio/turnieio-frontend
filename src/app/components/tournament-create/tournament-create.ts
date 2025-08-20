@@ -20,9 +20,11 @@ export class TournamentCreate {
 
     tournament: TournamentCreateModel = {
         name: '',
-        type: '',
-        players: [''],
-        boulders: 4
+        type: 'BOULDER',
+        stage: 'QUALI',
+        players: ['', ''],
+        boulders: 4,
+        moves: 30
     }
 
     constructor(private http: HttpClient) {}

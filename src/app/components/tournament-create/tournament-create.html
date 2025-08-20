@@ -8,7 +8,15 @@
 
             <label for="type">Tournament Type</label>
             <select id="type" name="type" [(ngModel)]="tournament.type">
-                <option value="QUALIFIER">QUALIFIER</option>
+                <option value="BOULDER">BOULDER</option>
+                <option value="LEAD">LEAD</option>
+                <option value="TFT">TFT</option>
+            </select>
+
+            <label for="stage">Tournament Stage</label>
+            <select id="stage" name="stage" [(ngModel)]="tournament.stage">
+                <option value="QUALI">QUALI</option>
+                <option value="SEMI">SEMI</option>
                 <option value="FINAL">FINAL</option>
             </select>
 
@@ -26,8 +34,16 @@
                 <button type="button" class="remove-button" (click)="removePlayer()">− Remove Player</button>
             </div>
 
-            <label for="boulders">Number of Boulders</label>
-            <input type="number" id="boulders" name="boulders" [(ngModel)]="tournament.boulders" min="1" required>
+            @switch (tournament.type) {
+                @case ("BOULDER") {
+                    <label for="boulders">Number of Boulders</label>
+                    <input type="number" id="boulders" name="boulders" [(ngModel)]="tournament.boulders" min="1" required>
+                }
+                @case ("LEAD") {
+                    <label for="moves">Number of Moves</label>
+                    <input type="number" id="moves" name="moves" [(ngModel)]="tournament.moves" min="10" value="{{tournament.moves}}" required>
+                }
+            }
 
             <button type="submit" class="submit-button" [disabled]="!tournamentForm.form.valid">
                 Create Tournament
