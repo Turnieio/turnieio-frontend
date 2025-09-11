@@ -13,12 +13,14 @@
                 <option value="TFT">TFT</option>
             </select>
 
-            <label for="stage">Tournament Stage</label>
-            <select id="stage" name="stage" [(ngModel)]="tournament.stage">
-                <option value="QUALI">QUALI</option>
-                <option value="SEMI">SEMI</option>
-                <option value="FINAL">FINAL</option>
-            </select>
+            @if (tournament.type != 'TFT') {
+                <label for="stage">Tournament Stage</label>
+                <select id="stage" name="stage" [(ngModel)]="tournament.stage">
+                    <option value="QUALI">QUALI</option>
+                    <option value="SEMI">SEMI</option>
+                    <option value="FINAL">FINAL</option>
+                </select>
+            }
 
             <label>Players</label>
             <div id="players-container">
@@ -42,6 +44,15 @@
                 @case ("LEAD") {
                     <label for="moves">Number of Moves</label>
                     <input type="number" id="moves" name="moves" [(ngModel)]="tournament.moves" min="10" value="{{tournament.moves}}" required>
+                }
+                @case ("TFT") {
+                    <label for="gamesNumber">Number of Games</label>
+                    <input type="number" id="gamesNumber" name="gamesNumber" [(ngModel)]="tournament.gamesNumber" min="3" value="{{tournament.gamesNumber}}" required>
+                    <label for="finalFormat">Final Format</label>
+                    <select id="finalFormat" name="finalFormat" [(ngModel)]="tournament.finalFormat">
+                        <option value="CLASSIC">CLASSIC</option>
+                        <option value="CHECKMATE">CHECK MATE</option>
+                    </select>
                 }
             }
 

@@ -24,7 +24,9 @@ export class TournamentCreate {
         stage: 'QUALI',
         players: ['', ''],
         boulders: 4,
-        moves: 30
+        moves: 30,
+        gamesNumber: 3,
+        finalFormat: 'CLASSIC'
     }
 
     constructor(private http: HttpClient) {}

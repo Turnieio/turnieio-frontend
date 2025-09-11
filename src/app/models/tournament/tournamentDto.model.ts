@@ -4,5 +4,7 @@ export interface TournamentDto {
     stage: string
     players: string[]
     boulders: number[]
-    moves: number
+    moves: number,
+    gamesNumber: number,
+    finalFormat: string
 }
