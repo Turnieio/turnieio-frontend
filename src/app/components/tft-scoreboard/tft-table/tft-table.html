@@ -1,0 +1,51 @@
+<div id="scoreboard-container">
+
+    <table>
+        <thead>
+            <tr>
+                <th colspan="3"></th>
+                <th>All days</th>
+                @for (d of days; let day = $index; track day) {
+                    <th [colSpan]="games.length">Day {{ day + 1 }}</th>
+                }
+            </tr>
+            <tr>
+                <th>Placement</th>
+                <th>Player</th>
+                <th>Region</th>
+                <th>Total Points</th>
+                @for (d of days; let day = $index; track day) {
+                    @for (g of games; let game = $index; track game) {
+                        <th>Game {{ game + 1}}</th>
+                    }
+                }
+            </tr>
+        </thead>
+        <tbody>
+
+        @for (p of players; let player = $index; track player) {
+            <tr>
+                <td>{{ player + 1 }}</td>
+                <td>{{ player + 1 }}</td>
+                <td>XX</td>
+                <td>XX</td>
+                @for (d of days; let day = $index; track day) {
+                    @for (g of games; let game = $index; track game) {
+                        <td>
+                            <input
+                                type="number"
+                                min="1"
+                                max="8"
+                                [name]="'score_' + (player + 1) + (day + 1)">
+<!--                                [(ngModel)]="cell.topAttempts"-->
+<!--                                (ngModelChange)="onCellChange(player, boulder)"-->
+<!--                                >-->
+                        </td>
+                    }
+                }
+            </tr>
+        }
+        </tbody>
+    </table>
+
+</div>

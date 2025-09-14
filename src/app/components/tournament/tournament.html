@@ -36,6 +36,10 @@
                 <h1>Live Lead Scoreboard</h1>
                 <app-lead-scoreboard></app-lead-scoreboard>
             }
+            @case ("TFT") {
+                <h1>Live TFT Scoreboard</h1>
+                <app-tft-scoreboard></app-tft-scoreboard>
+            }
             @default {
                 <div>SELECT TOURNAMENT FROM LIST</div>
             }

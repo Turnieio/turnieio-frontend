@@ -12,6 +12,7 @@ import {Observable} from 'rxjs';
 import {GroupedTournamentModel} from '../../models/tournament/groupedTournament.model';
 import {map} from 'rxjs/operators';
 import {LeadScoreboard} from '../lead-scoreboard/lead-scoreboard';
+import {TftScoreboard} from '../tft-scoreboard/tft-scoreboard';
 
 @Component({
     selector: 'app-tournament',
@@ -19,7 +20,8 @@ import {LeadScoreboard} from '../lead-scoreboard/lead-scoreboard';
         BoulderScoreboard,
         AsyncPipe,
         NgIf,
-        LeadScoreboard
+        LeadScoreboard,
+        TftScoreboard
     ],
     templateUrl: './tournament.html',
     standalone: true,
