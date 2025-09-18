@@ -30,3 +30,13 @@ export const selectBoulders = createSelector(
     selectSelectedTournament,
     (tournament) => tournament?.boulders ?? []
 )
+
+export const selectDays = createSelector(
+    selectSelectedTournament,
+    (tournament) => tournament?.days ?? 0
+)
+
+export const selectGames = createSelector(
+    selectSelectedTournament,
+    (tournament) => tournament?.games ?? 0
+)

@@ -1,10 +1,11 @@
 <div id="body">
 
-    <app-tft-table>
-<!--        [playersState]="playersState$ | async"-->
-<!--        [bouldersState]="bouldersState$ | async"-->
-<!--        [resultsState]="resultsState$ | async"-->
-<!--        (sendResult)="handleResult($event)">-->
+    <app-tft-table
+        [playersState]="playersState$ | async"
+        [daysState]="daysState$ | async"
+        [gamesState]="gamesState$ | async"
+        [resultsState]="resultsState$ | async"
+        (sendResult)="handleResult($event)">
     </app-tft-table>
 
 <!--    <app-tft-leaderboard>-->

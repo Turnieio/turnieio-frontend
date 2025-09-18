@@ -5,6 +5,7 @@ export interface TournamentCreateModel {
     players: string[]
     boulders: number
     moves: number,
-    gamesNumber: number,
+    days: number,
+    games: number,
     finalFormat: string
 }

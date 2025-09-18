@@ -4,5 +4,7 @@ export interface TournamentModel {
     stage: string
     players: string[]
     boulders: number[]
-    moves: number
+    moves: number,
+    days: number,
+    games: number
 }

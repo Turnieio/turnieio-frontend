@@ -15,6 +15,7 @@ import {
 } from '../../store/tournament/tournament.selector';
 import {BaseScoreboardComponent} from '../BaseScoreboardComponent';
 import {BoulderEvent} from '../../models/scoreboard/events/BoulderEvent';
+import {StoreOptions} from '../../models/scoreboard/util/StoreOptions';
 
 @Component({
     selector: 'app-boulder-scoreboard',
@@ -52,7 +53,7 @@ export class BoulderScoreboard
     }
 
     override handleInit(values: any) {
-        this.initializeStore(values.players, values.boulders)
+        this.initializeStore(values.players, { boulders: values.boulders })
         this.tournamentService.connect(this.tournamentId, this.tournamentType)
         this.subscribeResults()
     }
@@ -71,8 +72,8 @@ export class BoulderScoreboard
         }
     }
 
-    initializeStore(players: string[], boulders?: number[]) {
-        this.store.dispatch(initializeScoreboard({ players, boulders: boulders! }))
+    initializeStore(players: string[], options?: StoreOptions) {
+        this.store.dispatch(initializeScoreboard({ players, boulders: options?.boulders! }))
     }
 
     updateRemote(result: BoulderResult) {

@@ -10,6 +10,7 @@ import {provideEffects} from '@ngrx/effects';
 import {TournamentEffects} from './store/tournament/tournament.effects';
 import {provideStoreDevtools} from '@ngrx/store-devtools';
 import {leadScoreboardReducer} from './store/scoreboard/reducers/leadScoreboard.reducer';
+import {tftScoreboardReducer} from './store/scoreboard/reducers/tftScoreboard.reducer';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -20,7 +21,8 @@ export const appConfig: ApplicationConfig = {
     provideStore({
         tournament: tournamentReducer,
         scoreboard: scoreboardReducer,
-        leadScoreboard: leadScoreboardReducer
+        leadScoreboard: leadScoreboardReducer,
+        tftScoreboard: tftScoreboardReducer
     }),
     provideEffects([TournamentEffects]),
     provideStoreDevtools()

@@ -4,6 +4,7 @@ import {TournamentModel} from '../models/tournament/tournament.model';
 import {Store} from '@ngrx/store';
 import {TournamentService} from '../services/tournament-service';
 import {selectPlayers, selectSelectedTournament, selectSelectedTournamentId} from '../store/tournament/tournament.selector';
+import {StoreOptions} from '../models/scoreboard/util/StoreOptions';
 
 @Directive()
 export abstract class BaseScoreboardComponent<TEvent, TResult> implements OnInit, OnDestroy {
@@ -26,7 +27,8 @@ export abstract class BaseScoreboardComponent<TEvent, TResult> implements OnInit
 
     abstract handleResult(event: TEvent): void
     abstract toDto(event: TEvent): TResult
-    abstract initializeStore(players: string[], extra?: any): void
+    abstract initializeStore(players: string[],
+                             options?: StoreOptions): void
     abstract updateRemote(result: TResult): void
     abstract subscribeResults(): void
 
@@ -64,6 +66,9 @@ export abstract class BaseScoreboardComponent<TEvent, TResult> implements OnInit
             case "BOULDER":
                 return filter(({id, players, boulders, selectedTournament}: any) =>
                     !!id && players.length > 0 && boulders.length > 0 && !!selectedTournament)
+            case "TFT":
+                return filter(({id, players, selectedTournament}: any) =>
+                    !!id && players.length > 0 && !!selectedTournament)
             case "LEAD":
             default:
                 return filter(({id, players, selectedTournament}: any) =>

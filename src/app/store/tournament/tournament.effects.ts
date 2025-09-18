@@ -6,6 +6,7 @@ import {TournamentService} from '../../services/tournament-service';
 import {updateScoreFailure, updateScoreRemote, updateScoreSuccess} from '../scoreboard/actions/scoreboard.actions';
 import {of} from 'rxjs';
 import {updateLeadScoreRemote} from '../scoreboard/actions/leadScoreboard.actions';
+import {updateTftScoreRemote} from '../scoreboard/actions/tftScoreboard.actions';
 
 @Injectable()
 export class TournamentEffects {
@@ -38,6 +39,18 @@ export class TournamentEffects {
     sendLeadScore$ = createEffect(() =>
         this.actions$.pipe(
             ofType(updateLeadScoreRemote),
+            mergeMap(action =>
+                this.tournamentService.sendAnyResult(action.result).pipe(
+                    map(() => updateScoreSuccess()),
+                    catchError(error => of(updateScoreFailure({ error })))
+                )
+            )
+        )
+    )
+
+    sendTftScore$ = createEffect(() =>
+        this.actions$.pipe(
+            ofType(updateTftScoreRemote),
             mergeMap(action =>
                 this.tournamentService.sendAnyResult(action.result).pipe(
                     map(() => updateScoreSuccess()),

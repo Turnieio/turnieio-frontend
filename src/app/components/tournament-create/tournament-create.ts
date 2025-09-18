@@ -25,7 +25,8 @@ export class TournamentCreate {
         players: ['', ''],
         boulders: 4,
         moves: 30,
-        gamesNumber: 3,
+        days: 1,
+        games: 3,
         finalFormat: 'CLASSIC'
     }
 

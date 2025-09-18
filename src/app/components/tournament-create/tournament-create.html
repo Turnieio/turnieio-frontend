@@ -46,8 +46,10 @@
                     <input type="number" id="moves" name="moves" [(ngModel)]="tournament.moves" min="10" value="{{tournament.moves}}" required>
                 }
                 @case ("TFT") {
-                    <label for="gamesNumber">Number of Games</label>
-                    <input type="number" id="gamesNumber" name="gamesNumber" [(ngModel)]="tournament.gamesNumber" min="3" value="{{tournament.gamesNumber}}" required>
+                    <label for="days">Number of Days</label>
+                    <input type="number" id="days" name="days" [(ngModel)]="tournament.days" min="1" value="{{tournament.games}}" required>
+                    <label for="games">Number of Games</label>
+                    <input type="number" id="games" name="games" [(ngModel)]="tournament.games" min="3" value="{{tournament.games}}" required>
                     <label for="finalFormat">Final Format</label>
                     <select id="finalFormat" name="finalFormat" [(ngModel)]="tournament.finalFormat">
                         <option value="CLASSIC">CLASSIC</option>

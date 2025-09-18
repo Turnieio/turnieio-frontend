@@ -1,46 +1,47 @@
-import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
+import {Component, EventEmitter, Input, OnChanges, Output, SimpleChanges} from '@angular/core';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {ScoreboardState} from '../../../models/scoreboard/state/ScoreboardState.model';
-import {NgIf} from '@angular/common';
-import {ScoreCell} from '../../../models/scoreboard/results/scoreCell.model';
+import {TftScoreboardState} from '../../../models/scoreboard/state/TftScoreboardState.model';
 
 @Component({
     selector: 'app-tft-table',
     imports: [
         ReactiveFormsModule,
-        FormsModule,
-        NgIf
+        FormsModule
     ],
     templateUrl: './tft-table.html',
     standalone: true,
     styleUrl: './tft-table.css'
 })
 export class TftTable implements OnChanges {
-    // @Input() playersState: string[] | null = null
-    // @Input() bouldersState: number[] | null = null
-    // @Input() resultsState: ScoreboardState | null = null
-    // editableResults: ScoreboardState = {}
-    //
-    // @Output() sendResult = new EventEmitter<{
-    //     player: string
-    //     boulder: number
-    //     result: ScoreCell
-    // }>()
-
-    days = new Array(2)
-    games = new Array(3)
-    players = new Array(5)
+    @Input() playersState: string[] | null = null
+    @Input() daysState: number | null = null
+    @Input() gamesState: number | null = null
+    @Input() resultsState: TftScoreboardState | null = null
+    @Output() sendResult = new EventEmitter<{
+        player: string
+        day: number
+        game: number
+        points: number
+    }>()
+    editableResults: TftScoreboardState = new TftScoreboardState()
 
     ngOnChanges(changes: SimpleChanges) {
-        // if (changes['resultsState'] && this.resultsState) {
-        //     this.editableResults = structuredClone(this.resultsState)
-        // }
+        if (changes['resultsState'] && this.resultsState) {
+            this.editableResults = structuredClone(this.resultsState)
+        }
     }
-    //
-    // onCellChange(player: string, boulder: number) {
-    //     const updatedCell = this.editableResults[player].boulders[boulder]
-    //     if (updatedCell) {
-    //         this.sendResult.emit({ player, boulder, result: updatedCell })
-    //     }
-    // }
+
+    onCellChange(player: string, day: number, game: number) {
+        const updatedPoints = this.editableResults.players
+            .find(p => p.name === player)?.days[day].games[game].points
+        if (updatedPoints) {
+            console.log(updatedPoints)
+            this.sendResult.emit({ player, day, game, points: updatedPoints })
+        }
+    }
+
+    getCellValue(player: string, day: number, game: number): number {
+        return this.editableResults.players
+            .find(p => p.name === player)?.days[day].games[game].points ?? 0
+    }
 }
