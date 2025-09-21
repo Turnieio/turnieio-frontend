@@ -22,12 +22,12 @@
         </thead>
         <tbody>
 
-        @for (p of playersState; let player = $index; track player) {
+        @for (p of editableResults.players; let player = $index; track player) {
             <tr>
                 <td>{{ player + 1 }}</td>
-                <td>{{ p }}</td>
+                <td>{{ p.name }}</td>
                 <td>XX</td>
-                <td>{{ getPlayerResultPoints(p) }}</td>
+                <td>{{ getPlayerResultPoints(p.name) }}</td>
                 @for (d of [].constructor(daysState); let day = $index; track day) {
                     @for (g of [].constructor(gamesState); let game = $index; track game) {
                         <td>
@@ -37,7 +37,7 @@
                                 max="8"
                                 [name]="'score_' + (player + 1) + (day + 1)"
                                 [(ngModel)]="editableResults.players[player].days[day].games[game].points"
-                                (ngModelChange)="onCellChange(p, day, game)">
+                                (ngModelChange)="onCellChange(p.name, day, game)">
                         </td>
                     }
                 }

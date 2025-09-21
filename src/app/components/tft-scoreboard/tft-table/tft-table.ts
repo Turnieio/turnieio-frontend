@@ -30,7 +30,6 @@ export class TftTable implements OnChanges {
             this.editableResults = structuredClone(this.resultsState)
             this.editableResults.players
                 .sort((a, b) => b.resultPoints - a.resultPoints)
-            console.log(this.editableResults)
         }
     }
 
@@ -45,10 +44,5 @@ export class TftTable implements OnChanges {
     getPlayerResultPoints(player: string): number {
         return this.editableResults.players
             .find(p => p.name === player)?.resultPoints ?? 0
-    }
-
-    getCellValue(player: string, day: number, game: number): number {
-        return this.editableResults.players
-            .find(p => p.name === player)?.days[day].games[game].points ?? 0
     }
 }
