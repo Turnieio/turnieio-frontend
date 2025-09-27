@@ -15,8 +15,7 @@ import {TournamentDto} from '../../models/tournament/tournamentDto.model';
     styleUrl: './tournament-create.css'
 })
 export class TournamentCreate {
-
-    createUrl: string = `http://localhost:30080/api/tournaments`
+    createUrl: string = `http://${window.location.host}/api/tournaments`
 
     tournament: TournamentCreateModel = {
         name: '',
